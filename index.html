@@ -20,16 +20,16 @@
     background: #dcdcdc;
     font-family: Arial, Helvetica, sans-serif;
     color: #111;
-    font-size: 10.5px;
+    font-size: 10px;
   }
 
-  /* Arabic Font Stack (GE SS Two / Dubai / Almarai / Tajawal) */
   .ar-label,
   .ar-name-label,
   .footer-ar,
   .sponsor-bottom,
   .ar-input,
-  .ar-chk {
+  .ar-chk,
+  .ref-label {
     font-family: 'GE SS Two', 'Dubai', 'Almarai', 'Tajawal', Tahoma, Arial, sans-serif;
   }
 
@@ -64,7 +64,7 @@
     height: 297mm;
     background: #fff;
     margin: 0 auto 16px auto;
-    padding: 7mm 10mm 0 10mm;
+    padding: 6mm 10mm 0 10mm;
     position: relative;
     overflow: hidden;
     box-shadow: 0 3px 12px rgba(0,0,0,0.25);
@@ -73,14 +73,14 @@
   /* HEADER PAGE 1 */
   .header {
     position: relative;
-    height: 46mm;
+    height: 44mm;
   }
   .photo-box {
     position: absolute;
     left: 2mm;
-    top: 1.5mm;
-    width: 31mm;
-    height: 40mm;
+    top: 1mm;
+    width: 30mm;
+    height: 38.5mm;
     border: 1px solid #888;
     background: #f4f4f4;
     cursor: pointer;
@@ -97,7 +97,7 @@
     display: none;
   }
   .photo-placeholder {
-    font-size: 9px;
+    font-size: 8.5px;
     color: #555;
     text-align: center;
     padding: 4px;
@@ -109,8 +109,8 @@
     left: 50%;
     transform: translateX(-50%);
     top: 0;
-    height: 42.5mm;
-    max-width: 132mm;
+    height: 41.5mm;
+    max-width: 130mm;
     width: auto;
     object-fit: contain;
     pointer-events: none;
@@ -119,61 +119,80 @@
   .ref-box {
     position: absolute;
     right: 0;
-    top: 6mm;
+    top: 5.5mm;
     text-align: right;
     line-height: 1.45;
   }
   .ref-label {
     color: #1c5d99;
     font-weight: 800;
-    font-size: 13.5px;
+    font-size: 13px;
   }
   .ref-num {
     font-weight: 700;
     color: #111;
-    font-size: 15.5px;
+    font-size: 15px;
     display: inline-block;
-    min-width: 35mm;
+    min-width: 34mm;
   }
 
-  /* COLUMNS: LEFT = PASSPORT, RIGHT = PERSONAL */
+  /* ONLY ONE SHORT CONTINUOUS BLACK LINE ABOVE TOP BLUE PILLS */
+  .title-short-line {
+    width: 86%;
+    margin: 0.5mm auto 3mm auto;
+    border-top: 1px solid #222;
+  }
+
+  /* COLUMNS WITH CENTER VERTICAL BLACK LINE */
   .columns {
+    position: relative;
     display: flex;
     justify-content: space-between;
-    gap: 4.5mm;
-    margin-top: 1mm;
+    gap: 5mm;
+    margin-top: 0;
     direction: ltr;
+    padding-bottom: 1mm;
   }
-  .col-left  { width: 47%; }
-  .col-right { width: 47.8%; }
+  .columns::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #333;
+    transform: translateX(-50%);
+  }
+  .col-left  { width: 47.2%; }
+  .col-right { width: 47.2%; }
 
-  /* BLUE SECTION PILL WITH SHORTER BLACK LINE ABOVE */
+  /* BLUE SECTION PILL */
   .sec-header {
     position: relative;
     background: #3b78b5;
     color: #fff;
-    border-radius: 9px;
-    padding: 0 9px;
+    border-radius: 8px;
+    padding: 0 8px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-weight: 700;
-    font-size: 10px;
+    font-size: 9.5px;
     line-height: 1;
-    margin-top: 4.6mm;
-    margin-bottom: 1.4mm;
-    height: 19px;
+    margin-top: 3.8mm;
+    margin-bottom: 1mm;
+    height: 17px;
   }
-  .sec-header::before {
+  /* Sub-sections ke upar chhoti inset black line (gap ke sath) */
+  .sec-header:not(.no-top-line)::before {
     content: "";
     position: absolute;
-    top: -2.2mm;
-    left: 6%;
-    right: 6%;
+    top: -2.3mm;
+    left: 5%;
+    right: 5%;
     border-top: 1px solid #222;
   }
-  .sec-header:first-child {
-    margin-top: 3.5mm;
+  .sec-header.no-top-line {
+    margin-top: 0;
   }
 
   /* DATA ROWS */
@@ -181,22 +200,22 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.15mm 0;
+    padding: 0.78mm 0;
     border-bottom: 1px solid #d9d9d9;
-    min-height: 6.95mm;
-    gap: 2px;
+    min-height: 5.75mm;
+    gap: 1.5px;
   }
   .en-label {
-    font-size: 10px;
+    font-size: 9.5px;
     color: #111;
     font-weight: 700;
     text-align: left;
-    flex: 0 0 38%;
+    flex: 0 0 40%;
     line-height: 1.15;
     white-space: nowrap;
   }
   .val {
-    font-size: 10.3px;
+    font-size: 9.8px;
     font-weight: 700;
     color: #111;
     text-align: center;
@@ -204,7 +223,7 @@
     outline: none;
     padding: 0 1px;
     border-radius: 2px;
-    min-height: 13px;
+    min-height: 12px;
     white-space: nowrap;
     font-family: 'Almarai', 'Tajawal', Arial, sans-serif;
   }
@@ -213,24 +232,20 @@
     outline: 1px dashed #3b78b5;
   }
   .ar-label {
-    font-size: 10.4px;
+    font-size: 9.8px;
     color: #111;
     font-weight: 800;
     text-align: right;
-    flex: 0 0 33%;
+    flex: 0 0 31%;
     direction: rtl;
     line-height: 1.15;
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 3px;
     white-space: nowrap;
   }
 
   /* CHECKBOX ROWS - SINGLE LINE BOTH EN & AR */
   .chk-row .en-label {
-    flex: 0 0 31%;
-    font-size: 9.8px;
+    flex: 0 0 28%;
+    font-size: 9px;
   }
   .chk-row .val {
     flex: 1;
@@ -240,39 +255,46 @@
   }
   .chk-row .ar-label {
     flex: 0 0 41%;
-    font-size: 9.8px;
-    gap: 2.5px;
+    font-size: 9px;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    direction: rtl;
+    gap: 2px;
+    white-space: nowrap;
   }
 
   /* NAME BOXES */
-  .name-wrap { margin-bottom: 0.6mm; }
+  .name-wrap { margin-bottom: 0.4mm; }
   .ar-name-label {
     text-align: right;
-    font-size: 10.4px;
+    font-size: 9.8px;
     font-weight: 800;
-    margin-bottom: 1.2mm;
+    margin-bottom: 1mm;
+    direction: rtl;
   }
   .en-name-label {
     text-align: left;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 700;
-    margin-top: 2mm;
-    margin-bottom: 1.2mm;
+    margin-top: 1.6mm;
+    margin-bottom: 1mm;
   }
   .name-input {
     width: 100%;
     border: 1px solid #333;
-    height: 6.6mm;
-    line-height: 6mm;
+    height: 5.8mm;
+    line-height: 5.4mm;
     text-align: center;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     padding: 0 4px;
     outline: none;
     background: #fff;
   }
   .ar-input {
-    font-size: 11px;
+    font-size: 10.4px;
     font-weight: 800;
   }
   .name-input:focus { background: #e9f4ff; }
@@ -281,25 +303,26 @@
   .chk-group {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    font-size: 9.6px;
+    gap: 2.5px;
+    font-size: 9px;
     font-weight: 700;
     white-space: nowrap;
+    direction: ltr;
   }
   .chk {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 1.5px;
     cursor: pointer;
   }
   .chk .box {
-    width: 9.5px;
-    height: 9.5px;
+    width: 8.5px;
+    height: 8.5px;
     border: 1px solid #222;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 8.5px;
+    font-size: 8px;
     line-height: 1;
     background: #fff;
   }
@@ -311,82 +334,78 @@
 
   .sponsor-bottom {
     text-align: center;
-    font-size: 11px;
+    font-size: 10.2px;
     font-weight: 800;
-    padding: 1.6mm 0;
+    padding: 1.2mm 0;
     color: #111;
+    direction: rtl;
   }
 
   /* FOOTER PAGE 1 */
   .footer-wrap {
     position: absolute;
-    bottom: 48mm;
+    bottom: 40mm;
     left: 11mm;
     right: 11mm;
   }
   .footer-line {
-    border-top: 1.2px solid #333;
-    margin-bottom: 3mm;
+    border-top: 1px solid #333;
+    margin-bottom: 2.4mm;
   }
   .footer-ar {
     text-align: center;
-    font-size: 12.2px;
-    line-height: 1.68;
+    font-size: 11.6px;
+    line-height: 1.62;
     font-weight: 800;
     direction: rtl;
     color: #111;
   }
   .page-num {
     position: absolute;
-    bottom: 23mm;
+    bottom: 22mm;
     left: 11mm;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     z-index: 5;
   }
 
-  /* SMOOTH ORIGINAL WAVE + PURPLE SWOOP */
+  /* SMOOTH WAVE + PURPLE WEDGE */
   .wave-footer {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 44mm;
+    height: 40mm;
     pointer-events: none;
   }
 
   /* PAGE 2 */
   .page2 .header {
-    height: 44mm;
+    height: 42mm;
   }
   .page2 .header-center-img {
-    top: 1.5mm;
-    height: 41mm;
+    top: 1mm;
+    height: 40mm;
   }
   .page2 .ref-box {
-    top: 6.5mm;
+    top: 6mm;
   }
   .page2 .sec-header {
     width: 100%;
-    margin: 8mm auto 2mm auto;
-  }
-  .page2 .sec-header::before {
-    top: -3.5mm;
-    left: 6%;
-    right: 6%;
+    margin: 0 0 1.5mm 0;
   }
   .family-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 2.2mm 0;
+    padding: 1.9mm 0;
     border-bottom: 1px solid #bdbdbd;
-    min-height: 7.4mm;
+    min-height: 6.8mm;
   }
-  .family-row .val { font-size: 10.5px; }
+  .family-row .val { font-size: 10px; }
   .page2-single-line {
     width: 100%;
-    border-top: 1.2px solid #333;
+    border-top: 1px solid #333;
     margin-top: 0;
   }
   .page2 .page-num {
@@ -481,10 +500,13 @@
     </div>
   </div>
 
+  <!-- ONLY ONE SHORT CONTINUOUS BLACK LINE ABOVE BLUE PILLS -->
+  <div class="title-short-line"></div>
+
   <div class="columns">
     <!-- LEFT COLUMN -->
     <div class="col-left">
-      <div class="sec-header">
+      <div class="sec-header no-top-line">
         <span>Passport and visas information</span>
         <span>معلومات الجواز والتأشيرات</span>
       </div>
@@ -611,7 +633,7 @@
 
     <!-- RIGHT COLUMN -->
     <div class="col-right">
-      <div class="sec-header">
+      <div class="sec-header no-top-line">
         <span>Personal Information</span>
         <span>البيانات الشخصية</span>
       </div>
@@ -680,7 +702,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Iqama Issuance Place</span>
-        <span class="val" contenteditable="true" style="font-size:9.6px;">بوابة الوزارة الإلكترونية</span>
+        <span class="val" contenteditable="true" style="font-size:9px;">بوابة الوزارة الإلكترونية</span>
         <span class="ar-label">مكان إصدار الإقامة</span>
       </div>
 
@@ -742,7 +764,7 @@
       </div>
 
       <div class="row-line">
-        <span class="en-label" style="font-size:9.4px;">No. of Sponsorship Transfers</span>
+        <span class="en-label" style="font-size:8.8px;">No. of Sponsorship Transfers</span>
         <span class="val" contenteditable="true">0</span>
         <span class="ar-label">عدد مرات نقل الكفالة</span>
       </div>
@@ -762,10 +784,10 @@
 
   <div class="page-num">1</div>
 
-  <!-- SMOOTH ORIGINAL WAVE + SOFT PURPLE SWOOP -->
-  <svg class="wave-footer" viewBox="0 0 800 170" preserveAspectRatio="none">
-    <path d="M800,22 C690,48 570,112 440,156 L800,156 Z" fill="#5a2b82"/>
-    <path d="M0,126 C180,112 370,120 530,140 C650,155 735,158 800,154 L800,170 L0,170 Z" fill="#2e74b5"/>
+  <!-- WAVE FOOTER -->
+  <svg class="wave-footer" viewBox="0 0 800 150" preserveAspectRatio="none">
+    <path d="M800,8 C740,42 670,92 560,130 L800,130 Z" fill="#5a2b82"/>
+    <path d="M0,118 C180,108 390,112 560,126 C670,135 740,134 800,128 L800,150 L0,150 Z" fill="#2e74b5"/>
   </svg>
 </div>
 
@@ -779,7 +801,10 @@
     </div>
   </div>
 
-  <div class="sec-header">
+  <!-- ONLY ONE SHORT CONTINUOUS BLACK LINE ABOVE BLUE PILL -->
+  <div class="title-short-line"></div>
+
+  <div class="sec-header no-top-line">
     <span>Family Members</span>
     <span>أفراد الأسرة</span>
   </div>
