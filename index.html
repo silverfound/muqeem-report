@@ -325,6 +325,14 @@
     font-size: 12px;
     font-weight: 700;
   }
+  /* Fine alignment for the fingerprint row only: lift the English checkboxes, not the label. */
+  .col-right .fingerprint-row > .val .chk-group {
+    transform: translateX(-1mm);
+  }
+  .col-right .fingerprint-row .ar-label {
+    transform: translateX(-1.5mm);
+    gap: 5px;
+  }
   .col-right .chk-row .ar-chk .chk-group { font-size: 12px; font-weight: 700; }
 
   /* NAME BOXES */
@@ -814,7 +822,7 @@
         <span class="ar-label">الديانة</span>
       </div>
 
-      <div class="row-line chk-row">
+      <div class="row-line chk-row fingerprint-row">
         <span class="en-label">Is there a finger print?</span>
         <span class="val">
           <span class="chk-group">
@@ -832,7 +840,7 @@
       </div>
 
       <div class="row-line">
-        <span class="en-label" style="font-size:8.8px;">No. of Sponsorship Transfers</span>
+        <span class="en-label">No. of Sponsorship Transfers</span>
         <span class="val" contenteditable="true">0</span>
         <span class="ar-label">عدد مرات نقل الكفالة</span>
       </div>
