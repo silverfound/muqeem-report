@@ -138,7 +138,7 @@
 
   /* Keep the reference number larger and bold despite the shared .val rule */
   .ref-num.val {
-    font-size: 23px;
+    font-size: 20px;
     font-weight: 800;
     color: #080808;
   }
@@ -254,8 +254,10 @@
 
   /* Match the darker, heavier Arabic labels in the original report */
   .col-right .ar-label {
+    font-family: 'Almarai', 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+    font-size: 11px;
     font-weight: 800;
-    color: #080808;
+    color: #000;
   }
 
   /* CHECKBOX ROWS - SINGLE LINE BOTH EN & AR */
@@ -275,15 +277,15 @@
     display: inline-flex;
     flex-direction: row;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
     direction: rtl;
-    gap: 2px;
+    gap: 6px;
     white-space: nowrap;
   }
 
   /* Add space only between the right-column gender label and its choices */
   .col-right .chk-row .ar-label {
-    gap: 5px;
+    gap: 7px;
   }
 
   /* NAME BOXES */
@@ -327,7 +329,7 @@
   .chk-group {
     display: inline-flex;
     align-items: center;
-    gap: 2.5px;
+    gap: 5px;
     font-size: 9px;
     font-weight: 700;
     white-space: nowrap;
@@ -336,7 +338,7 @@
   .chk {
     display: inline-flex;
     align-items: center;
-    gap: 1.5px;
+    gap: 2.5px;
     cursor: pointer;
   }
   .chk .box {
