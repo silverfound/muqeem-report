@@ -17,7 +17,7 @@
     background: #dcdcdc;
     font-family: Arial, Tahoma, "Segoe UI", sans-serif;
     color: #111;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   /* TOP PRINT BAR */
@@ -51,7 +51,7 @@
     height: 297mm;
     background: #fff;
     margin: 0 auto 16px auto;
-    padding: 6mm 9mm 0 9mm;
+    padding: 7mm 10mm 0 10mm;
     position: relative;
     overflow: hidden;
     box-shadow: 0 3px 12px rgba(0,0,0,0.25);
@@ -64,10 +64,10 @@
   }
   .photo-box {
     position: absolute;
-    left: 3.5mm;
+    left: 3mm;
     top: 1mm;
     width: 32mm;
-    height: 40mm;
+    height: 40.5mm;
     border: 1px solid #888;
     background: #f4f4f4;
     cursor: pointer;
@@ -96,7 +96,7 @@
     left: 50%;
     transform: translateX(-50%);
     top: 0;
-    height: 40mm;
+    height: 41.5mm;
     max-width: 128mm;
     width: auto;
     object-fit: contain;
@@ -106,27 +106,27 @@
   .ref-box {
     position: absolute;
     right: 0;
-    top: 5mm;
+    top: 6mm;
     text-align: right;
     line-height: 1.5;
   }
   .ref-label {
     color: #1c5d99;
     font-weight: 700;
-    font-size: 11px;
+    font-size: 13.5px;
   }
   .ref-num {
     font-weight: 700;
     color: #111;
-    font-size: 12.5px;
+    font-size: 15.5px;
     display: inline-block;
-    min-width: 32mm;
+    min-width: 35mm;
   }
 
-  /* SHORT BLACK LINE UNDER TITLE (BOTH PAGES) */
+  /* SHORT INSET BLACK LINE UNDER TITLE (BOTH PAGES) */
   .title-short-line {
-    width: 87%;
-    margin: 0 auto 2.5mm auto;
+    width: 86%;
+    margin: 0 auto 2.8mm auto;
     border-top: 1.2px solid #222;
   }
 
@@ -138,46 +138,46 @@
     margin-top: 0.5mm;
     direction: ltr;
   }
-  .col-left  { width: 46.5%; }
+  .col-left  { width: 47%; }
   .col-right { width: 47.5%; }
 
-  /* BLUE SECTION PILL - CLEAR TEXT & PROPER HEIGHT */
+  /* THICKER BLUE SECTION PILL (AS ORIGINAL) */
   .sec-header {
     background: #3b78b5;
     color: #fff;
-    border-radius: 8px;
-    padding: 0 9px;
+    border-radius: 10px;
+    padding: 0 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-weight: 700;
-    font-size: 9.6px;
+    font-size: 10.5px;
     line-height: 1;
-    margin-top: 2.4mm;
-    margin-bottom: 1mm;
-    height: 18px;
+    margin-top: 3mm;
+    margin-bottom: 1.2mm;
+    height: 20px;
   }
   .sec-header:first-child { margin-top: 0; }
 
-  /* DATA ROWS - COMPACT TO FIT ALL CONTENT */
+  /* DATA ROWS - BOLD & TALLER TO FILL PAGE LIKE ORIGINAL */
   .row-line {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.85mm 0;
+    padding: 1.3mm 0;
     border-bottom: 1px solid #d6d6d6;
-    min-height: 5.5mm;
+    min-height: 6.85mm;
   }
   .en-label {
-    font-size: 9.3px;
+    font-size: 11px;
     color: #111;
-    font-weight: 600;
+    font-weight: 700;
     text-align: left;
     flex: 0 0 41%;
     line-height: 1.15;
   }
   .val {
-    font-size: 9.6px;
+    font-size: 11.4px;
     font-weight: 700;
     color: #111;
     text-align: center;
@@ -185,14 +185,14 @@
     outline: none;
     padding: 0 2px;
     border-radius: 2px;
-    min-height: 13px;
+    min-height: 14px;
   }
   .val:focus {
     background: #e9f4ff;
     outline: 1px dashed #3b78b5;
   }
   .ar-label {
-    font-size: 9.8px;
+    font-size: 11.4px;
     color: #111;
     font-weight: 700;
     text-align: right;
@@ -202,27 +202,27 @@
   }
 
   /* NAME BOXES */
-  .name-wrap { margin-bottom: 1mm; }
+  .name-wrap { margin-bottom: 1.2mm; }
   .ar-name-label {
     text-align: right;
-    font-size: 9.6px;
+    font-size: 11.2px;
     font-weight: 700;
-    margin-bottom: 1.2mm;
+    margin-bottom: 1.5mm;
   }
   .en-name-label {
     text-align: left;
-    font-size: 9.4px;
-    font-weight: 600;
-    margin-top: 1.8mm;
-    margin-bottom: 1.2mm;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 2.3mm;
+    margin-bottom: 1.5mm;
   }
   .name-input {
     width: 100%;
     border: 1px solid #333;
-    height: 6mm;
-    line-height: 5.5mm;
+    height: 7.2mm;
+    line-height: 6.6mm;
     text-align: center;
-    font-size: 9.8px;
+    font-size: 11.4px;
     font-weight: 700;
     padding: 0 4px;
     outline: none;
@@ -235,7 +235,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 9.2px;
+    font-size: 10.8px;
     font-weight: 700;
   }
   .chk {
@@ -245,13 +245,13 @@
     cursor: pointer;
   }
   .chk .box {
-    width: 9px;
-    height: 9px;
+    width: 10px;
+    height: 10px;
     border: 1px solid #222;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 8.5px;
+    font-size: 9px;
     line-height: 1;
     background: #fff;
   }
@@ -263,27 +263,25 @@
 
   .sponsor-bottom {
     text-align: center;
-    font-size: 9.8px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 1.5mm 0;
+    padding: 1.8mm 0;
     color: #111;
   }
 
   /* FOOTER PAGE 1 */
   .footer-wrap {
-    position: absolute;
-    bottom: 26mm;
-    left: 10mm;
-    right: 10mm;
+    margin-top: 6mm;
+    padding: 0 1mm;
   }
   .footer-line {
     border-top: 1.2px solid #333;
-    margin-bottom: 2.2mm;
+    margin-bottom: 3mm;
   }
   .footer-ar {
     text-align: center;
-    font-size: 10px;
-    line-height: 1.55;
+    font-size: 12px;
+    line-height: 1.7;
     font-weight: 700;
     direction: rtl;
     color: #111;
@@ -292,24 +290,24 @@
     position: absolute;
     bottom: 22mm;
     left: 10mm;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     z-index: 5;
   }
 
-  /* SMOOTH ORIGINAL WAVE FOOTER */
+  /* SMOOTH ORIGINAL WAVE GRAPHIC */
   .wave-footer {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 26mm;
+    height: 36mm;
     pointer-events: none;
   }
 
   /* PAGE 2 */
   .page2 .header {
-    height: 43mm;
+    height: 42mm;
   }
   .page2 .header-center-img {
     top: 1mm;
@@ -322,11 +320,11 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.8mm 0;
+    padding: 2.2mm 0;
     border-bottom: 1px solid #bdbdbd;
-    min-height: 6.5mm;
+    min-height: 7.4mm;
   }
-  .family-row .val { font-size: 9.8px; }
+  .family-row .val { font-size: 11.4px; }
   .page2-single-line {
     width: 100%;
     border-top: 1.2px solid #333;
@@ -424,7 +422,7 @@
     </div>
   </div>
 
-  <!-- BLACK LINE UNDER TITLE ON PAGE 1 -->
+  <!-- SHORT BLACK LINE UNDER TITLE ON PAGE 1 -->
   <div class="title-short-line"></div>
 
   <div class="columns">
@@ -700,11 +698,9 @@
   <div class="page-num">1</div>
 
   <!-- SMOOTH ORIGINAL WAVE GRAPHIC -->
-  <svg class="wave-footer" viewBox="0 0 800 130" preserveAspectRatio="none">
-    <!-- Purple right smooth wave -->
-    <path d="M800,5 L720,5 C650,28 560,68 460,95 L800,95 Z" fill="#5a2b82"/>
-    <!-- Blue bottom smooth curve -->
-    <path d="M0,102 C160,92 340,86 520,94 C640,100 720,90 800,80 L800,130 L0,130 Z" fill="#2d7bb8"/>
+  <svg class="wave-footer" viewBox="0 0 800 160" preserveAspectRatio="none">
+    <path d="M800,28 C700,55 600,115 500,152 L800,152 Z" fill="#5a2b82"/>
+    <path d="M0,142 C180,128 360,128 540,142 C640,150 720,145 800,138 L800,160 L0,160 Z" fill="#2e74b5"/>
   </svg>
 </div>
 
@@ -718,7 +714,7 @@
     </div>
   </div>
 
-  <!-- BLACK LINE UNDER TITLE ON PAGE 2 -->
+  <!-- SHORT INSET BLACK LINE UNDER TITLE ON PAGE 2 -->
   <div class="title-short-line"></div>
 
   <div class="sec-header" style="margin-top: 0;">
