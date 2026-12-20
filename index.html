@@ -128,19 +128,21 @@
     color: #1c5d99;
     font-weight: 800;
     font-size: 13px;
+    display: block;
   }
   .ref-num {
-    font-weight: 700;
-    color: #111;
-    font-size: 19px;
+    font-weight: 800;
+    color: #080808;
+    font-size: 14px !important;
     display: inline-block;
     min-width: 0;
+    margin-top: 2px;
   }
 
-  /* Keep the reference number bold, slightly smaller for a cleaner fit. */
+  /* Keep the reference label unchanged; reduce only the number and add a small gap. */
   .ref-num.val {
-    font-size: 18px;
-    font-weight: 800;
+    font-size: 14px !important;
+    font-weight: 800 !important;
     color: #080808;
   }
 
@@ -226,8 +228,8 @@
     white-space: nowrap;
   }
   .val {
-    font-size: 10px;
-    font-weight: 600;
+    font-size: 13px !important;
+    font-weight: 800 !important;
     color: #111;
     text-align: center;
     flex: 1;
@@ -261,12 +263,18 @@
     color: #000;
   }
 
-  /* Center Arabic tick fields in both columns; English tick fields remain unchanged. */
+  /* Keep Arabic tick field names anchored at the right; center choices in the remaining space. */
   .chk-row .ar-chk {
-    justify-content: center;
+    justify-content: flex-start;
     gap: 7px;
   }
+  .chk-row .ar-chk > span:first-child {
+    flex: 0 0 auto;
+    text-align: right;
+  }
   .chk-row .ar-chk .chk-group {
+    flex: 1 1 0;
+    min-width: 0;
     justify-content: center;
     gap: 5px;
   }
@@ -296,11 +304,7 @@
     white-space: nowrap;
   }
 
-  /* Center Arabic checkbox labels and their options only; leave English tick fields unchanged. */
-  .chk-row .ar-label.ar-chk {
-    justify-content: center;
-  }
-
+  /* Keep Arabic checkbox field names right-aligned; center only their Yes/No options. */
   .col-right .chk-row .ar-label {
     font-size: 13px;
     font-weight: 800;
