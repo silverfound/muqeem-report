@@ -261,12 +261,12 @@
     color: #000;
   }
 
-  /* Center only the Arabic-side tickable choices; leave English choices unchanged. */
-  .col-right .ar-chk {
+  /* Center Arabic tick fields in both columns; English tick fields remain unchanged. */
+  .chk-row .ar-chk {
     justify-content: center;
     gap: 7px;
   }
-  .col-right .ar-chk .chk-group {
+  .chk-row .ar-chk .chk-group {
     justify-content: center;
     gap: 5px;
   }
@@ -294,15 +294,6 @@
     white-space: nowrap;
   }
 
-  /* Keep the English column untouched; adjust spacing only for Arabic tickable rows. */
-  .col-right .chk-row .ar-chk {
-    justify-content: center;
-    gap: 7px;
-  }
-  .col-right .chk-row .ar-chk .chk-group {
-    justify-content: center;
-    gap: 5px;
-  }
   .col-right .chk-row .ar-label {
     font-size: 15px;
     font-weight: 800;
