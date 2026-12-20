@@ -261,12 +261,18 @@
     color: #000;
   }
 
-  /* Keep Arabic tick field names right-aligned; center only their options. */
+  /* Keep Arabic tick field names anchored at the right; center choices in the remaining space. */
   .chk-row .ar-chk {
     justify-content: flex-start;
     gap: 7px;
   }
+  .chk-row .ar-chk > span:first-child {
+    flex: 0 0 auto;
+    text-align: right;
+  }
   .chk-row .ar-chk .chk-group {
+    flex: 1 1 0;
+    min-width: 0;
     justify-content: center;
     gap: 5px;
   }
