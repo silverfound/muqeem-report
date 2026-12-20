@@ -617,12 +617,12 @@
       </div>
       <div class="row-line">
         <span class="en-label">Passport Issuance Date</span>
-        <span class="val" contenteditable="true">04/9/1444</span>
+        <span class="val hijri-date-field" contenteditable="true" data-hijri-date="true" title="Enter Gregorian date as DD/MM/YYYY">04/9/1444</span>
         <span class="ar-label">تاريخ إصدار الجواز</span>
       </div>
       <div class="row-line">
         <span class="en-label">Passport Expiry Date</span>
-        <span class="val" contenteditable="true">27/10/1449</span>
+        <span class="val hijri-date-field" contenteditable="true" data-hijri-date="true" title="Enter Gregorian date as DD/MM/YYYY">27/10/1449</span>
         <span class="ar-label">تاريخ انتهاء الجواز</span>
       </div>
       <div class="row-line">
@@ -757,12 +757,12 @@
       </div>
       <div class="row-line">
         <span class="en-label">Iqama Expiry Date</span>
-        <span class="val" contenteditable="true">21/9/1448</span>
+        <span class="val hijri-date-field" contenteditable="true" data-hijri-date="true" title="Enter Gregorian date as DD/MM/YYYY">21/9/1448</span>
         <span class="ar-label">تاريخ إنتهاء الإقامة</span>
       </div>
       <div class="row-line">
         <span class="en-label">Iqama Issuance Date</span>
-        <span class="val" contenteditable="true">07/12/1445</span>
+        <span class="val hijri-date-field" contenteditable="true" data-hijri-date="true" title="Enter Gregorian date as DD/MM/YYYY">07/12/1445</span>
         <span class="ar-label">تاريخ إصدار الإقامة</span>
       </div>
       <div class="row-line">
@@ -1047,6 +1047,43 @@
   }
 
   function closeCrop() { cropModal.classList.remove('active'); }
+
+
+  // Convert the four editable Gregorian date entries to Saudi Umm al-Qura Hijri dates.
+  // Accepted input: DD/MM/YYYY (or DD-MM-YYYY) and YYYY-MM-DD.
+  function convertGregorianToHijri(input) {
+    const value = input.trim();
+    let day, month, year;
+    let match = value.match(/^(\\d{4})[-/.](\\d{1,2})[-/.](\\d{1,2})$/);
+    if (match) {
+      year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
+    } else {
+      match = value.match(/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/);
+      if (!match) return null;
+      day = Number(match[1]); month = Number(match[2]); year = Number(match[3]);
+    }
+    const date = new Date(Date.UTC(year, month - 1, day, 12));
+    if (year < 1 || month < 1 || month > 12 || day < 1 ||
+        date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+    try {
+      const parts = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-ar', {
+        day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC'
+      }).formatToParts(date);
+      const part = type => parts.find(item => item.type === type)?.value;
+      const hijriDay = part('day'), hijriMonth = part('month'), hijriYear = part('year');
+      return hijriDay && hijriMonth && hijriYear ? hijriDay + '/' + hijriMonth + '/' + hijriYear : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  document.addEventListener('focusout', function(event) {
+    const field = event.target.closest && event.target.closest('[data-hijri-date="true"]');
+    if (!field) return;
+    const converted = convertGregorianToHijri(field.textContent);
+    if (converted) field.textContent = converted;
+  });
+
 </script>
 
 </body>
