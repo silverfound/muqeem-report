@@ -62,7 +62,13 @@
   /* A4 PAGE */
   .page,
   .page * {
-    font-weight: 900 !important;
+    font-weight: 1000 !important;
+  }
+
+  /* Lift all page content slightly on both pages; keep page numbers and footer wave fixed. */
+  .page > :not(.page-num):not(.wave-footer) {
+    position: relative;
+    top: -2mm;
   }
 
   .page {
