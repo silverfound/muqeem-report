@@ -136,6 +136,13 @@
     min-width: 34mm;
   }
 
+  /* Keep the reference number larger and bold despite the shared .val rule */
+  .ref-num.val {
+    font-size: 23px;
+    font-weight: 800;
+    color: #080808;
+  }
+
   /* ONLY ONE SHORT CONTINUOUS BLACK LINE ABOVE TOP BLUE PILLS */
   .title-short-line {
     width: 86%;
@@ -245,6 +252,12 @@
     white-space: nowrap;
   }
 
+  /* Match the darker, heavier Arabic labels in the original report */
+  .col-right .ar-label {
+    font-weight: 800;
+    color: #080808;
+  }
+
   /* CHECKBOX ROWS - SINGLE LINE BOTH EN & AR */
   .chk-row .en-label {
     flex: 0 0 28%;
@@ -264,7 +277,7 @@
     align-items: center;
     justify-content: flex-start;
     direction: rtl;
-    gap: 2px;
+    gap: 5px;
     white-space: nowrap;
   }
 
