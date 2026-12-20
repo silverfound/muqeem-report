@@ -16,10 +16,46 @@
   }
   body {
     margin: 0;
-    padding: 12px 0 30px 0;
+    padding: 48px 0 20px 0;
     background: #dcdcdc;
     font-family: Arial, Helvetica, sans-serif;
     color: #111;
+    font-size: 10px;
+  }
+
+  .ar-label,
+  .ar-name-label,
+  .footer-ar,
+  .sponsor-bottom,
+  .ar-input,
+  .ar-chk,
+  .ref-label {
+    font-family: 'GE SS Two', 'Dubai', 'Almarai', 'Tajawal', Tahoma, Arial, sans-serif;
+  }
+
+  /* TOP PRINT BAR */
+  .print-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: #1f5c99;
+    color: #fff;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 999;
+    font-size: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .print-bar button {
+    background: #fff;
+    color: #1f5c99;
+    border: none;
+    padding: 6px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
   }
 
   /* A4 PAGE */
@@ -28,142 +64,265 @@
     height: 297mm;
     background: #fff;
     margin: 0 auto 16px auto;
+    padding: 6mm 10mm 0 10mm;
     position: relative;
     overflow: hidden;
     box-shadow: 0 3px 12px rgba(0,0,0,0.25);
   }
 
-  /* PAGE 1 BACKGROUND IMAGE */
-  .page1-bg {
-    width: 100%;
-    height: 100%;
-    object-fit: 100% 100%;
-    display: block;
+  /* HEADER PAGE 1 */
+  .header {
+    position: relative;
+    height: 44mm;
+  }
+  .photo-box {
     position: absolute;
-    inset: 0;
-    z-index: 1;
-  }
-
-  /* OVERLAY LAYER (Calibratable) */
-  .overlay-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    transform: translate(var(--ox, 0mm), var(--oy, 0mm)) scale(var(--sx, 1), var(--sy, 1));
-    transform-origin: top left;
-  }
-
-  /* SEAMLESS EDITABLE FIELD */
-  .ov-input {
-    position: absolute;
-    background: #fff;
-    color: #000;
-    border: none;
-    outline: none;
-    text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 700;
-    font-size: 2.85mm;
-    padding: 0 0.5mm;
-    line-height: 1.1;
-    overflow: hidden;
-    white-space: nowrap;
-  }
-  .ov-input:focus {
-    outline: 1px dashed #3478b8;
-    background: #f2f8ff;
-  }
-  .ov-input.ar {
-    font-family: 'GE SS Two', 'Dubai', 'Almarai', 'Tajawal', Tahoma, Arial, sans-serif;
-    font-weight: 800;
-    direction: rtl;
-    font-size: 2.95mm;
-  }
-  .ov-box {
-    border: 0.35mm solid #333;
-  }
-  .ov-ref {
-    text-align: right;
-    font-size: 3.3mm;
-    font-weight: 800;
-  }
-  .ov-en-chk {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 2.5mm;
-    font-weight: 700;
-  }
-
-  /* PHOTO BOX OVERLAY */
-  .photo-ov {
-    position: absolute;
-    left: 4.55%;
-    top: 4.05%;
-    width: 16.95%;
-    height: 15.0%;
-    background: #fff;
-    border: 0.35mm solid #888;
+    left: 2mm;
+    top: 1mm;
+    width: 30mm;
+    height: 38.5mm;
+    border: 1px solid #888;
+    background: #f4f4f4;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    z-index: 4;
+    z-index: 3;
   }
-  .photo-ov img {
+  .photo-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: none;
   }
-  .photo-ov span {
-    font-size: 2.4mm;
-    color: #666;
+  .photo-placeholder {
+    font-size: 8.5px;
+    color: #555;
     text-align: center;
-    line-height: 1.3;
-    font-weight: 600;
+    padding: 4px;
+    line-height: 1.35;
   }
 
-  /* CHECKBOX PATCH OVERLAY */
-  .chk-patch {
+  .header-center-img {
     position: absolute;
-    background: #fff;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 0;
+    height: 41.5mm;
+    max-width: 130mm;
+    width: auto;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  .ref-box {
+    position: absolute;
+    right: 0;
+    top: 5.5mm;
+    text-align: right;
+    line-height: 1.45;
+  }
+  .ref-label {
+    color: #1c5d99;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .ref-num {
+    font-weight: 700;
+    color: #111;
+    font-size: 15px;
+    display: inline-block;
+    min-width: 34mm;
+  }
+
+  /* ONLY ONE SHORT CONTINUOUS BLACK LINE ABOVE TOP BLUE PILLS */
+  .title-short-line {
+    width: 86%;
+    margin: 0.5mm auto 3mm auto;
+    border-top: 1px solid #222;
+  }
+
+  /* COLUMNS WITH CENTER VERTICAL BLACK LINE */
+  .columns {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 5mm;
+    margin-top: 0;
+    direction: ltr;
+    padding-bottom: 1mm;
+  }
+  .columns::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    border-left: 1px solid #333;
+    transform: translateX(-50%);
+  }
+  .col-left  { width: 47.2%; }
+  .col-right { width: 47.2%; }
+
+  /* BLUE SECTION PILL */
+  .sec-header {
+    position: relative;
+    background: #3b78b5;
+    color: #fff;
+    border-radius: 8px;
+    padding: 0 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 9.5px;
+    line-height: 1;
+    margin-top: 3.8mm;
+    margin-bottom: 1mm;
+    height: 17px;
+  }
+  /* Sub-sections ke upar chhoti inset black line (gap ke sath) */
+  .sec-header:not(.no-top-line)::before {
+    content: "";
+    position: absolute;
+    top: -2.3mm;
+    left: 5%;
+    right: 5%;
+    border-top: 1px solid #222;
+  }
+  .sec-header.no-top-line {
+    margin-top: 0;
+  }
+
+  /* DATA ROWS */
+  .row-line {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 0.6mm;
-    font-weight: 700;
-    font-size: 2.45mm;
-    overflow: hidden;
+    padding: 0.78mm 0;
+    border-bottom: 1px solid #d9d9d9;
+    min-height: 5.75mm;
+    gap: 1.5px;
   }
+  .en-label {
+    font-size: 9.5px;
+    color: #111;
+    font-weight: 700;
+    text-align: left;
+    flex: 0 0 40%;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .val {
+    font-size: 9.8px;
+    font-weight: 700;
+    color: #111;
+    text-align: center;
+    flex: 1;
+    outline: none;
+    padding: 0 1px;
+    border-radius: 2px;
+    min-height: 12px;
+    white-space: nowrap;
+    font-family: 'Almarai', 'Tajawal', Arial, sans-serif;
+  }
+  .val:focus {
+    background: #e9f4ff;
+    outline: 1px dashed #3b78b5;
+  }
+  .ar-label {
+    font-size: 9.8px;
+    color: #111;
+    font-weight: 800;
+    text-align: right;
+    flex: 0 0 31%;
+    direction: rtl;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  /* CHECKBOX ROWS - SINGLE LINE BOTH EN & AR */
+  .chk-row .en-label {
+    flex: 0 0 28%;
+    font-size: 9px;
+  }
+  .chk-row .val {
+    flex: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .chk-row .ar-label {
+    flex: 0 0 41%;
+    font-size: 9px;
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    direction: rtl;
+    gap: 2px;
+    white-space: nowrap;
+  }
+
+  /* NAME BOXES */
+  .name-wrap { margin-bottom: 0.4mm; }
+  .ar-name-label {
+    text-align: right;
+    font-size: 9.8px;
+    font-weight: 800;
+    margin-bottom: 1mm;
+    direction: rtl;
+  }
+  .en-name-label {
+    text-align: left;
+    font-size: 9.5px;
+    font-weight: 700;
+    margin-top: 1.6mm;
+    margin-bottom: 1mm;
+  }
+  .name-input {
+    width: 100%;
+    border: 1px solid #333;
+    height: 5.8mm;
+    line-height: 5.4mm;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 0 4px;
+    outline: none;
+    background: #fff;
+  }
+  .ar-input {
+    font-size: 10.4px;
+    font-weight: 800;
+  }
+  .name-input:focus { background: #e9f4ff; }
+
+  /* CHECKBOXES */
   .chk-group {
     display: inline-flex;
     align-items: center;
-    gap: 1.6mm;
+    gap: 2.5px;
+    font-size: 9px;
+    font-weight: 700;
     white-space: nowrap;
+    direction: ltr;
   }
   .chk {
     display: inline-flex;
     align-items: center;
-    gap: 0.6mm;
+    gap: 1.5px;
     cursor: pointer;
-    direction: ltr;
-    font-family: Arial, Tahoma, sans-serif;
-    font-size: 2.35mm;
-    font-weight: 700;
-  }
-  .chk.ar-chk {
-    font-family: 'Almarai', 'Tajawal', Tahoma, sans-serif;
-    font-weight: 800;
-    font-size: 2.45mm;
   }
   .chk .box {
-    width: 2.3mm;
-    height: 2.3mm;
-    border: 0.28mm solid #111;
+    width: 8.5px;
+    height: 8.5px;
+    border: 1px solid #222;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 2.1mm;
+    font-size: 8px;
     line-height: 1;
     background: #fff;
   }
@@ -173,63 +332,69 @@
     font-weight: bold;
   }
 
-  /* PAGE 2 (CLEAN HTML MATCHING ORIGINAL) */
-  .page2 {
-    padding: 6mm 10mm 0 10mm;
+  .sponsor-bottom {
+    text-align: center;
+    font-size: 10.2px;
+    font-weight: 800;
+    padding: 1.2mm 0;
+    color: #111;
+    direction: rtl;
   }
+
+  /* FOOTER PAGE 1 */
+  .footer-wrap {
+    position: absolute;
+    bottom: 40mm;
+    left: 11mm;
+    right: 11mm;
+  }
+  .footer-line {
+    border-top: 1px solid #333;
+    margin-bottom: 2.4mm;
+  }
+  .footer-ar {
+    text-align: center;
+    font-size: 11.6px;
+    line-height: 1.62;
+    font-weight: 800;
+    direction: rtl;
+    color: #111;
+  }
+  .page-num {
+    position: absolute;
+    bottom: 22mm;
+    left: 11mm;
+    font-size: 10.5px;
+    font-weight: 700;
+    z-index: 5;
+  }
+
+  /* SMOOTH WAVE + PURPLE WEDGE */
+  .wave-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40mm;
+    pointer-events: none;
+  }
+
+  /* PAGE 2 */
   .page2 .header {
-    position: relative;
     height: 42mm;
   }
   .page2 .header-center-img {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
     top: 1mm;
     height: 40mm;
-    max-width: 130mm;
-    object-fit: contain;
   }
   .page2 .ref-box {
-    position: absolute;
-    right: 0;
     top: 6mm;
-    text-align: right;
-    line-height: 1.45;
-  }
-  .page2 .ref-label {
-    color: #1c5d99;
-    font-weight: 800;
-    font-size: 3.3mm;
-    font-family: 'Almarai', 'Tajawal', Arial, sans-serif;
-  }
-  .page2 .ref-num {
-    font-weight: 700;
-    color: #111;
-    font-size: 3.7mm;
-    display: inline-block;
-    min-width: 34mm;
-    outline: none;
-  }
-  .page2 .title-short-line {
-    width: 86%;
-    margin: 0.5mm auto 3mm auto;
-    border-top: 0.3mm solid #222;
   }
   .page2 .sec-header {
-    background: #3b78b5;
-    color: #fff;
-    border-radius: 2mm;
-    padding: 0 2.2mm;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: 700;
-    font-size: 2.7mm;
-    height: 4.5mm;
-    margin-bottom: 1mm;
+    width: 100%;
+    margin: 0 0 1.5mm 0;
   }
-  .page2 .family-row {
+  .family-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -237,81 +402,15 @@
     border-bottom: 1px solid #bdbdbd;
     min-height: 6.8mm;
   }
-  .page2 .en-label {
-    font-size: 2.6mm;
-    font-weight: 700;
-    flex: 0 0 40%;
-  }
-  .page2 .val {
-    font-size: 2.7mm;
-    font-weight: 700;
-    flex: 1;
-    text-align: center;
-    outline: none;
-  }
-  .page2 .ar-label {
-    font-size: 2.7mm;
-    font-weight: 800;
-    flex: 0 0 32%;
-    text-align: right;
-    direction: rtl;
-    font-family: 'Almarai', 'Tajawal', Tahoma, sans-serif;
-  }
+  .family-row .val { font-size: 10px; }
   .page2-single-line {
-    border-top: 0.3mm solid #333;
+    width: 100%;
+    border-top: 1px solid #333;
+    margin-top: 0;
   }
   .page2 .page-num {
-    position: absolute;
     bottom: 12mm;
-    left: 11mm;
-    font-size: 2.8mm;
-    font-weight: 700;
   }
-
-  /* FLOATING PRINT + ALIGN BUTTON (HIDDEN IN PRINT) */
-  .float-ui {
-    position: fixed;
-    right: 14px;
-    bottom: 18px;
-    z-index: 9999;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    align-items: flex-end;
-  }
-  .float-btns {
-    display: flex;
-    gap: 8px;
-  }
-  .float-ui button {
-    background: #1f5c99;
-    color: #fff;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 25px;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.35);
-  }
-  .calib-panel {
-    display: none;
-    background: #fff;
-    border: 1px solid #bbb;
-    border-radius: 8px;
-    padding: 10px 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-    font-size: 11px;
-    width: 220px;
-  }
-  .calib-panel.open { display: block; }
-  .calib-panel label {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 4px 0;
-  }
-  .calib-panel input[type="range"] { width: 110px; }
 
   /* PHOTO CROP MODAL */
   .modal-overlay {
@@ -365,11 +464,11 @@
   .crop-hint { font-size: 10.5px; color: #555; margin-top: 4px; }
 
   @media print {
-    body { background: #fff; padding: 0 !important; margin: 0 !important; }
-    .float-ui, .modal-overlay { display: none !important; }
+    body { background: #fff; padding: 0 !important; }
+    .print-bar, .modal-overlay { display: none !important; }
     .page {
-      margin: 0 !important;
-      box-shadow: none !important;
+      margin: 0;
+      box-shadow: none;
       page-break-after: always;
       break-after: page;
     }
@@ -379,123 +478,317 @@
 </head>
 <body>
 
-<!-- ================= PAGE 1 (Page1.png + Editable Overlay) ================= -->
-<div class="page" id="page1">
-  <img src="Page1.png" class="page1-bg" alt="Muqeem Page 1">
+<div class="print-bar">
+  <div>📄 Fields edit karo, photo lagao, phir Print dabao</div>
+  <button onclick="window.print()">🖨️ Print / Save PDF</button>
+</div>
 
-  <div class="overlay-layer" id="overlayLayer">
-    <!-- PHOTO -->
-    <div class="photo-ov" onclick="document.getElementById('photoInput').click()">
+<!-- ================= PAGE 1 ================= -->
+<div class="page">
+  <div class="header">
+    <div class="photo-box" onclick="document.getElementById('photoInput').click()">
       <img id="photoPreview" alt="Photo">
-      <span id="photoPlaceholder">Click to<br>Upload Photo</span>
+      <div class="photo-placeholder" id="photoPlaceholder">Click to<br>Upload Photo<br>(Auto Crop)</div>
       <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="startCrop(event)">
     </div>
 
-    <!-- REF NUMBER -->
-    <input class="ov-input ov-ref" id="ref1" value="990029613822"
-           style="right:4.5%; top:7.1%; width:24%; height:2.4%;"
-           oninput="document.getElementById('ref2').textContent = this.value">
+    <img src="header.png" class="header-center-img" alt="طلب تقرير مقيم">
 
-    <!-- RIGHT COLUMN: ARABIC NAME & ENGLISH NAME -->
-    <input class="ov-input ov-box ar" value="شاهد خان خان شاد ولي"
-           style="left:52.0%; top:26.8%; width:44.3%; height:2.7%;">
-    <input class="ov-input ov-box" value="SHAHID KHAN  SHAH WALI KHAN"
-           style="left:52.0%; top:31.2%; width:44.3%; height:2.7%;">
-
-    <!-- RIGHT COLUMN ROWS (17 rows starting 34.75%, step 2.02%) -->
-    <input class="ov-input" value="2576664177" style="left:62.3%; top:34.8%; width:17.2%; height:1.9%;">
-    <input class="ov-input" value="1" style="left:62.3%; top:36.82%; width:17.2%; height:1.9%;">
-    <input class="ov-input ar" value="صالحة" style="left:62.3%; top:38.84%; width:17.2%; height:1.9%;">
-    <input class="ov-input" value="21/9/1448" style="left:62.3%; top:40.86%; width:17.2%; height:1.9%;">
-    <input class="ov-input" value="07/12/1445" style="left:62.3%; top:42.88%; width:17.2%; height:1.9%;">
-    <input class="ov-input ar" value="عامل تحميل وتنزيل" style="left:62.3%; top:44.90%; width:17.2%; height:1.9%; font-size:2.55mm;">
-    <input class="ov-input ar" value="أعزب" style="left:62.3%; top:46.92%; width:17.2%; height:1.9%;">
-    <input class="ov-input ar" value="باكستان" style="left:62.3%; top:48.94%; width:17.2%; height:1.9%;">
-    <input class="ov-input" value="-" style="left:62.3%; top:50.96%; width:17.2%; height:1.9%;">
-    <input class="ov-input ar" value="باكستان" style="left:62.3%; top:52.98%; width:17.2%; height:1.9%;">
-    <input class="ov-input" value="01/01/2002" style="left:62.3%; top:55.00%; width:17.2%; height:1.9%;">
-    <input class="ov-input ar" value="بوابة الوزارة الإلكترونية" style="left:62.3%; top:57.02%; width:17.2%; height:1.9%; font-size:2.35mm;">
-
-    <!-- RIGHT COLUMN CHECKBOXES: GENDER -->
-    <div class="chk-patch" style="left:55.2%; top:58.8%; width:42.2%; height:2.1%;">
-      <span class="chk-group">
-        <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>Male</span>
-        <span class="chk" onclick="toggleChk(this)"><span class="box"></span>Female</span>
-      </span>
-      <span class="chk-group">
-        <span class="chk ar-chk checked" onclick="toggleChk(this)"><span class="box"></span>ذكر</span>
-        <span class="chk ar-chk" onclick="toggleChk(this)"><span class="box"></span>أنثى</span>
-      </span>
+    <div class="ref-box">
+      <div class="ref-label">الرقم المرجعي :</div>
+      <div class="ref-num val" contenteditable="true">990029613822</div>
     </div>
-
-    <!-- RIGHT COLUMN CHECKBOXES: INSIDE KINGDOM -->
-    <div class="chk-patch" style="left:56.8%; top:60.82%; width:40.6%; height:2.1%;">
-      <span class="chk-group">
-        <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>Yes</span>
-        <span class="chk" onclick="toggleChk(this)"><span class="box"></span>No</span>
-      </span>
-      <span class="chk-group">
-        <span class="chk ar-chk checked" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
-        <span class="chk ar-chk" onclick="toggleChk(this)"><span class="box"></span>لا</span>
-      </span>
-    </div>
-
-    <!-- RIGHT COLUMN RELIGION -->
-    <input class="ov-input ar" value="الإسلام" style="left:62.3%; top:62.84%; width:17.2%; height:1.9%;">
-
-    <!-- RIGHT COLUMN CHECKBOXES: FINGERPRINT -->
-    <div class="chk-patch" style="left:59.8%; top:64.76%; width:37.6%; height:2.1%;">
-      <span class="chk-group">
-        <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>Yes</span>
-        <span class="chk" onclick="toggleChk(this)"><span class="box"></span>No</span>
-      </span>
-      <span class="chk-group">
-        <span class="chk ar-chk checked" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
-        <span class="chk ar-chk" onclick="toggleChk(this)"><span class="box"></span>لا</span>
-      </span>
-    </div>
-
-    <!-- RIGHT COLUMN SPONSORSHIP TRANSFERS -->
-    <input class="ov-input" value="0" style="left:62.3%; top:66.88%; width:17.2%; height:1.9%;">
-
-    <!-- LEFT COLUMN ROWS (Passport / Health / Vehicles / Hajj / Sponsor) -->
-    <!-- Passport -->
-    <input class="ov-input" value="JL4156381" style="left:23.5%; top:25.5%; width:13.8%; height:1.9%;">
-    <input class="ov-input ar" value="كرتشي" style="left:23.5%; top:27.52%; width:13.8%; height:1.9%;">
-    <input class="ov-input" value="04/9/1444" style="left:23.5%; top:29.54%; width:13.8%; height:1.9%;">
-    <input class="ov-input" value="27/10/1449" style="left:23.5%; top:31.56%; width:13.8%; height:1.9%;">
-    <input class="ov-input ar" value="اصلي" style="left:23.5%; top:33.58%; width:13.8%; height:1.9%;">
-    <input class="ov-input" value="-" style="left:23.5%; top:35.60%; width:13.8%; height:1.9%;">
-    <input class="ov-input" value="-" style="left:23.5%; top:37.62%; width:13.8%; height:1.9%;">
-    <input class="ov-input" value="" style="left:23.5%; top:39.64%; width:13.8%; height:1.9%;">
-
-    <!-- Health Insurance -->
-    <input class="ov-input" value="-" style="left:23.5%; top:44.25%; width:13.8%; height:1.9%;">
-    <input class="ov-input" value="" style="left:23.5%; top:46.27%; width:13.8%; height:1.9%;">
-
-    <!-- Vehicles -->
-    <input class="ov-input" value="0" style="left:23.5%; top:50.85%; width:13.8%; height:1.9%;">
-    <input class="ov-input" value="0" style="left:23.5%; top:52.87%; width:13.8%; height:1.9%;">
-    <input class="ov-input" value="" style="left:23.5%; top:54.89%; width:13.8%; height:1.9%;">
-
-    <!-- Hajj Checkboxes -->
-    <div class="chk-patch" style="left:21.8%; top:59.35%; width:26.8%; height:2.1%;">
-      <span class="chk-group">
-        <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>Yes</span>
-        <span class="chk" onclick="toggleChk(this)"><span class="box"></span>No</span>
-      </span>
-      <span class="chk-group">
-        <span class="chk ar-chk" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
-        <span class="chk ar-chk checked" onclick="toggleChk(this)"><span class="box"></span>لا</span>
-      </span>
-    </div>
-    <input class="ov-input" value="-" style="left:23.5%; top:61.48%; width:13.8%; height:1.9%;">
-
-    <!-- Sponsor -->
-    <input class="ov-input" value="7038144726" style="left:23.5%; top:66.05%; width:13.8%; height:1.9%;">
-    <input class="ov-input" value="" style="left:23.5%; top:68.07%; width:13.8%; height:1.9%;">
-    <input class="ov-input ar" value="مؤسسة ابراهيم محمد منخلي" style="left:10%; top:70.15%; width:33%; height:2.0%; font-size:2.7mm;">
   </div>
+
+  <!-- ONLY ONE SHORT CONTINUOUS BLACK LINE ABOVE BLUE PILLS -->
+  <div class="title-short-line"></div>
+
+  <div class="columns">
+    <!-- LEFT COLUMN -->
+    <div class="col-left">
+      <div class="sec-header no-top-line">
+        <span>Passport and visas information</span>
+        <span>معلومات الجواز والتأشيرات</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Passport Number</span>
+        <span class="val" contenteditable="true">JL4156381</span>
+        <span class="ar-label">رقم الجواز</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Passport Issuance Place</span>
+        <span class="val" contenteditable="true">كرتشي</span>
+        <span class="ar-label">مكان إصدار الجواز</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Passport Issuance Date</span>
+        <span class="val" contenteditable="true">04/9/1444</span>
+        <span class="ar-label">تاريخ إصدار الجواز</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Passport Expiry Date</span>
+        <span class="val" contenteditable="true">27/10/1449</span>
+        <span class="ar-label">تاريخ انتهاء الجواز</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Passport Status</span>
+        <span class="val" contenteditable="true">اصلي</span>
+        <span class="ar-label">حالة الجواز</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Visa Expiry Date</span>
+        <span class="val" contenteditable="true">-</span>
+        <span class="ar-label">تاريخ انتهاء التأشيرة</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Visa Issuance Place</span>
+        <span class="val" contenteditable="true">-</span>
+        <span class="ar-label">مكان إصدار التأشيرة</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Date of Last Exit</span>
+        <span class="val" contenteditable="true"></span>
+        <span class="ar-label">تاريخ آخر خروج</span>
+      </div>
+
+      <div class="sec-header">
+        <span>Health Insurance Information</span>
+        <span>معلومات التأمين الصحي</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Health Insurance</span>
+        <span class="val" contenteditable="true">-</span>
+        <span class="ar-label">تاريخ انتهاء</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Expiry Date</span>
+        <span class="val" contenteditable="true"></span>
+        <span class="ar-label">التأمين الصحي</span>
+      </div>
+
+      <div class="sec-header">
+        <span>Vehicles Information</span>
+        <span>معلومات المركبات</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Number of Vehicles</span>
+        <span class="val" contenteditable="true">0</span>
+        <span class="ar-label">عدد المركبات</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Traffic Violations Number</span>
+        <span class="val" contenteditable="true">0</span>
+        <span class="ar-label">عدد المخالفات المرورية</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Number of Licenses</span>
+        <span class="val" contenteditable="true"></span>
+        <span class="ar-label">عدد رخص القيادة</span>
+      </div>
+
+      <div class="sec-header">
+        <span>Hajj Information</span>
+        <span>معلومات الحج</span>
+      </div>
+      <div class="row-line chk-row">
+        <span class="en-label">Hajj Eligibility</span>
+        <span class="val">
+          <span class="chk-group">
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>Yes</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>No</span>
+          </span>
+        </span>
+        <span class="ar-label ar-chk">
+          <span>أهلية الحج</span>
+          <span class="chk-group" style="direction:ltr;">
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>لا</span>
+          </span>
+        </span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Last Year of Hajj</span>
+        <span class="val" contenteditable="true">-</span>
+        <span class="ar-label">آخر سنة حج</span>
+      </div>
+
+      <div class="sec-header">
+        <span>Sponsor Information</span>
+        <span>معلومات الكفيل</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Sponsor ID Number</span>
+        <span class="val" contenteditable="true">7038144726</span>
+        <span class="ar-label">رقم هوية الكفيل</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Sponsor Name</span>
+        <span class="val" contenteditable="true"></span>
+        <span class="ar-label">اسم الكفيل</span>
+      </div>
+      <div class="sponsor-bottom">
+        <span class="val" contenteditable="true">مؤسسة ابراهيم محمد منخلي</span>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-right">
+      <div class="sec-header no-top-line">
+        <span>Personal Information</span>
+        <span>البيانات الشخصية</span>
+      </div>
+
+      <div class="name-wrap">
+        <div class="ar-name-label">الاسم بالعربية</div>
+        <input type="text" class="name-input ar-input" value="شاهد خان خان شاد ولي" style="direction:rtl;">
+        <div class="en-name-label">Name in English</div>
+        <input type="text" class="name-input" value="SHAHID KHAN  SHAH WALI KHAN">
+      </div>
+
+      <div class="row-line">
+        <span class="en-label">Iqama Number</span>
+        <span class="val" contenteditable="true">2576664177</span>
+        <span class="ar-label">رقم الإقامة</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Iqama Version</span>
+        <span class="val" contenteditable="true">1</span>
+        <span class="ar-label">نسخة الإقامة</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Iqama Status</span>
+        <span class="val" contenteditable="true">صالحة</span>
+        <span class="ar-label">حالة الإقامة</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Iqama Expiry Date</span>
+        <span class="val" contenteditable="true">21/9/1448</span>
+        <span class="ar-label">تاريخ إنتهاء الإقامة</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Iqama Issuance Date</span>
+        <span class="val" contenteditable="true">07/12/1445</span>
+        <span class="ar-label">تاريخ إصدار الإقامة</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Occupation</span>
+        <span class="val" contenteditable="true">عامل تحميل وتنزيل</span>
+        <span class="ar-label">المهنة</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Marital Status</span>
+        <span class="val" contenteditable="true">أعزب</span>
+        <span class="ar-label">الحالة الاجتماعية</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Nationality</span>
+        <span class="val" contenteditable="true">باكستان</span>
+        <span class="ar-label">الجنسية</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Blood Type</span>
+        <span class="val" contenteditable="true">-</span>
+        <span class="ar-label">فصيلة الدم</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Place of Birth</span>
+        <span class="val" contenteditable="true">باكستان</span>
+        <span class="ar-label">مكان الميلاد</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Date of Birth</span>
+        <span class="val" contenteditable="true">01/01/2002</span>
+        <span class="ar-label">تاريخ الميلاد</span>
+      </div>
+      <div class="row-line">
+        <span class="en-label">Iqama Issuance Place</span>
+        <span class="val" contenteditable="true" style="font-size:9px;">بوابة الوزارة الإلكترونية</span>
+        <span class="ar-label">مكان إصدار الإقامة</span>
+      </div>
+
+      <div class="row-line chk-row">
+        <span class="en-label">Gender</span>
+        <span class="val">
+          <span class="chk-group">
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>Male</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>Female</span>
+          </span>
+        </span>
+        <span class="ar-label ar-chk">
+          <span>الجنس</span>
+          <span class="chk-group" style="direction:ltr;">
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>ذكر</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>أنثى</span>
+          </span>
+        </span>
+      </div>
+
+      <div class="row-line chk-row">
+        <span class="en-label">Inside Kingdom</span>
+        <span class="val">
+          <span class="chk-group">
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>Yes</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>No</span>
+          </span>
+        </span>
+        <span class="ar-label ar-chk">
+          <span>داخل المملكة</span>
+          <span class="chk-group" style="direction:ltr;">
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>لا</span>
+          </span>
+        </span>
+      </div>
+
+      <div class="row-line">
+        <span class="en-label">Religion</span>
+        <span class="val" contenteditable="true">الإسلام</span>
+        <span class="ar-label">الديانة</span>
+      </div>
+
+      <div class="row-line chk-row">
+        <span class="en-label">Is there a finger print?</span>
+        <span class="val">
+          <span class="chk-group">
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>Yes</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>No</span>
+          </span>
+        </span>
+        <span class="ar-label ar-chk">
+          <span>هل توجد بصمة؟</span>
+          <span class="chk-group" style="direction:ltr;">
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>لا</span>
+          </span>
+        </span>
+      </div>
+
+      <div class="row-line">
+        <span class="en-label" style="font-size:8.8px;">No. of Sponsorship Transfers</span>
+        <span class="val" contenteditable="true">0</span>
+        <span class="ar-label">عدد مرات نقل الكفالة</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-wrap">
+    <div class="footer-line"></div>
+    <div class="footer-ar">
+      <div>مدة صلاحية السجل 30 يوماً اعتباراً من تاريخ الإصدار <span class="val" contenteditable="true" style="display:inline-block">04/10/2026</span> م</div>
+      <div>يمكن التحقق من صحة السجل من خلال خدمة الاستعلام عبر أبشر وذلك باستخدام الرقم المرجعي</div>
+      <div>على الرابط (www.absher.sa). البيانات المعروضة تشمل البيانات المسجلة أثناء عملية الإصدار</div>
+      <div>والطباعة، علماً أنه سيتم عرض البيانات المسجلة بالنظام عند الإستفسار.</div>
+    </div>
+  </div>
+
+  <div class="page-num">1</div>
+
+  <!-- WAVE FOOTER -->
+  <svg class="wave-footer" viewBox="0 0 800 150" preserveAspectRatio="none">
+    <path d="M800,8 C740,42 670,92 560,130 L800,130 Z" fill="#5a2b82"/>
+    <path d="M0,118 C180,108 390,112 560,126 C670,135 740,134 800,128 L800,150 L0,150 Z" fill="#2e74b5"/>
+  </svg>
 </div>
 
 <!-- ================= PAGE 2 ================= -->
@@ -504,13 +797,14 @@
     <img src="header.png" class="header-center-img" alt="طلب تقرير مقيم">
     <div class="ref-box">
       <div class="ref-label">الرقم المرجعي :</div>
-      <div class="ref-num" id="ref2" contenteditable="true">990029613822</div>
+      <div class="ref-num val" contenteditable="true">990029613822</div>
     </div>
   </div>
 
+  <!-- ONLY ONE SHORT CONTINUOUS BLACK LINE ABOVE BLUE PILL -->
   <div class="title-short-line"></div>
 
-  <div class="sec-header">
+  <div class="sec-header no-top-line">
     <span>Family Members</span>
     <span>أفراد الأسرة</span>
   </div>
@@ -535,21 +829,6 @@
   <div class="page-num">2</div>
 </div>
 
-<!-- FLOATING PRINT + ALIGN BUTTONS (HIDDEN IN PRINT) -->
-<div class="float-ui">
-  <div class="calib-panel" id="calibPanel">
-    <strong style="color:#1f5c99;">Overlay Align (if needed)</strong>
-    <label>X Shift <input type="range" id="ox" min="-5" max="5" step="0.1" value="0"></label>
-    <label>Y Shift <input type="range" id="oy" min="-5" max="5" step="0.1" value="0"></label>
-    <label>Scale X <input type="range" id="sx" min="0.9" max="1.1" step="0.002" value="1"></label>
-    <label>Scale Y <input type="range" id="sy" min="0.9" max="1.1" step="0.002" value="1"></label>
-  </div>
-  <div class="float-btns">
-    <button onclick="toggleCalib()">⚙️ Align</button>
-    <button onclick="window.print()">🖨️ Print / PDF</button>
-  </div>
-</div>
-
 <!-- PHOTO CROP MODAL -->
 <div class="modal-overlay" id="cropModal">
   <div class="crop-box">
@@ -570,21 +849,8 @@
 </div>
 
 <script>
-  function toggleChk(el) {
-    el.classList.toggle('checked');
-  }
+  function toggleChk(el) { el.classList.toggle('checked'); }
 
-  /* Calibration controls */
-  function toggleCalib() {
-    document.getElementById('calibPanel').classList.toggle('open');
-  }
-  const root = document.documentElement;
-  document.getElementById('ox').addEventListener('input', e => root.style.setProperty('--ox', e.target.value + 'mm'));
-  document.getElementById('oy').addEventListener('input', e => root.style.setProperty('--oy', e.target.value + 'mm'));
-  document.getElementById('sx').addEventListener('input', e => root.style.setProperty('--sx', e.target.value));
-  document.getElementById('sy').addEventListener('input', e => root.style.setProperty('--sy', e.target.value));
-
-  /* Photo crop */
   const cropModal = document.getElementById('cropModal');
   const canvas = document.getElementById('cropCanvas');
   const ctx = canvas.getContext('2d');
