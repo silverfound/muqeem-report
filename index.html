@@ -136,7 +136,7 @@
     font-size: 12px !important;
     display: inline-block;
     min-width: 0;
-    margin-top: 4px;
+    margin-top: 7px;
   }
 
   /* Keep the reference label unchanged; reduce only the number and add a small gap. */
@@ -179,15 +179,19 @@
   }
   .col-right { width: 47.2%; margin-top: 2mm; }
 
-  /* Use fixed columns in the right section so every Arabic field ends at the same paper-side edge. */
+  /* Match the same three-column proportions in BOTH sections.
+     fr tracks account for the gaps, keeping every row inside its column. */
+  .col-left .row-line,
   .col-right .row-line {
     display: grid;
-    grid-template-columns: 40% minmax(0, 1fr) 31%;
+    grid-template-columns: 40fr 29fr 31fr;
     column-gap: 1.5px;
   }
+  .col-left .row-line.chk-row,
   .col-right .row-line.chk-row {
-    grid-template-columns: 28% minmax(0, 1fr) 41%;
+    grid-template-columns: 28fr 31fr 41fr;
   }
+  .col-left .row-line > .ar-label,
   .col-right .row-line > .ar-label {
     width: 100%;
     min-width: 0;
