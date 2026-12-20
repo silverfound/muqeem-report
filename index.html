@@ -79,7 +79,7 @@
   .photo-box {
     position: absolute;
     left: 2mm;
-    top: 1mm;
+    top: calc(1mm - 1px);
     width: 33mm;
     height: 38.5mm;
     border: 1px solid #888;
@@ -109,7 +109,7 @@
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    top: 0;
+    top: -1px;
     height: 41.5mm;
     max-width: 130mm;
     width: auto;
@@ -174,8 +174,8 @@
   }
   .col-left  { width: 47.2%; }
   .col-left .row-line {
-    min-height: 6.1mm;
-    padding: 0.7mm 0;
+    min-height: 5.9mm;
+    padding: 0.5mm 0;
   }
   .col-right { width: 47.2%; margin-top: 0; }
 
@@ -325,13 +325,15 @@
     font-size: 12px;
     font-weight: 700;
   }
-  /* Fine alignment for the fingerprint row only: lift the English checkboxes, not the label. */
+  /* Fingerprint row: bring English options toward their label and Arabic options toward center. */
   .col-right .fingerprint-row > .val .chk-group {
-    transform: translateX(-1mm);
+    transform: translateX(-2mm);
   }
   .col-right .fingerprint-row .ar-label {
-    transform: translateX(-1.5mm);
     gap: 5px;
+  }
+  .col-right .fingerprint-row .ar-label .chk-group {
+    transform: translateX(-1mm);
   }
   .col-right .chk-row .ar-chk .chk-group { font-size: 12px; font-weight: 700; }
 
@@ -460,7 +462,7 @@
     height: 42mm;
   }
   .page2 .header-center-img {
-    top: 1mm;
+    top: calc(1mm - 1px);
     height: 40mm;
   }
   .page2 .ref-box {
