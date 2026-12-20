@@ -23,6 +23,7 @@
     font-size: 10px;
   }
 
+  /* DIN Next LT Arabic is not bundled in this project; use the loaded Almarai font consistently. */
   .ar-label,
   .ar-name-label,
   .footer-ar,
@@ -30,7 +31,7 @@
   .ar-input,
   .ar-chk,
   .ref-label {
-    font-family: 'DIN Next LT Arabic', 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+    font-family: 'Almarai', 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
   }
 
   /* TOP PRINT BAR */
@@ -260,6 +261,16 @@
     color: #000;
   }
 
+  /* Center only the Arabic-side tickable choices; leave English choices unchanged. */
+  .col-right .ar-chk {
+    justify-content: center;
+    gap: 7px;
+  }
+  .col-right .ar-chk .chk-group {
+    justify-content: center;
+    gap: 5px;
+  }
+
   /* CHECKBOX ROWS - SINGLE LINE BOTH EN & AR */
   .chk-row .en-label {
     flex: 0 0 28%;
@@ -277,15 +288,20 @@
     display: inline-flex;
     flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     direction: rtl;
-    gap: 6px;
+    gap: 2px;
     white-space: nowrap;
   }
 
-  /* Add space only between the right-column gender label and its choices */
-  .col-right .chk-row .ar-label {
+  /* Keep the English column untouched; adjust spacing only for Arabic tickable rows. */
+  .col-right .chk-row .ar-chk {
+    justify-content: center;
     gap: 7px;
+  }
+  .col-right .chk-row .ar-chk .chk-group {
+    justify-content: center;
+    gap: 5px;
   }
 
   /* NAME BOXES */
