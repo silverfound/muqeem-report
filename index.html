@@ -551,6 +551,9 @@
     }
     .page:last-child { page-break-after: auto; break-after: auto; }
   }
+
+  /* Keep every text element inside both printed pages at one uniform size. */
+  .page, .page * { font-size: 13px !important; }
 </style>
 </head>
 <body>
