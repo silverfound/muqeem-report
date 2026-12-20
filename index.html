@@ -182,9 +182,14 @@
     margin-bottom: 1mm;
     height: 17px;
   }
-  /* Sub-sections ke upar chhoti inset black line (gap ke sath) */
+  /* Keep the original thin black separator above each blue section header */
   .sec-header:not(.no-top-line)::before {
-    content: none;
+    content: "";
+    position: absolute;
+    top: -2.3mm;
+    left: 5%;
+    right: 5%;
+    border-top: 1px solid #222;
   }
   .sec-header.no-top-line {
     margin-top: 0;
@@ -263,15 +268,16 @@
   .name-wrap { margin-bottom: 0.4mm; }
   .ar-name-label {
     text-align: right;
-    font-size: 9.8px;
+    font-size: 10.8px;
     font-weight: 800;
     margin-bottom: 1mm;
     direction: rtl;
   }
   .en-name-label {
     text-align: left;
-    font-size: 9.5px;
-    font-weight: 700;
+    font-family: 'Noto Sans Arabic', Arial, sans-serif;
+    font-size: 10.5px;
+    font-weight: 800;
     margin-top: 1.6mm;
     margin-bottom: 1mm;
   }
@@ -281,14 +287,16 @@
     height: 5.8mm;
     line-height: 5.4mm;
     text-align: center;
-    font-size: 10px;
-    font-weight: 700;
+    font-family: 'Noto Sans Arabic', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 800;
     padding: 0 4px;
     outline: none;
     background: #fff;
   }
   .ar-input {
-    font-size: 10.4px;
+    font-family: 'Noto Sans Arabic', 'Almarai', 'Tajawal', sans-serif;
+    font-size: 11.2px;
     font-weight: 800;
   }
   .name-input:focus { background: #e9f4ff; }
