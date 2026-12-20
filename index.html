@@ -67,7 +67,7 @@
 
   .page {
     width: 210mm;
-    height: 270mm;
+    height: 265mm;
     background: #fff;
     margin: 0 auto 16px auto;
     padding: 8mm 10mm 0 10mm;
@@ -433,15 +433,19 @@
     position: relative;
     left: auto;
     right: auto;
-    margin: 8mm 1mm 0;
+    width: max-content;
+    max-width: calc(100% - 2mm);
+    margin: 8mm auto 0;
     z-index: 2;
   }
   .footer-line {
+    width: 100%;
     border-top: 1px solid #333;
     margin-bottom: 2.4mm;
   }
   .footer-ar {
-    text-align: center;
+    width: 100%;
+    text-align: right;
     font-size: 13px;
     line-height: 1.62;
     font-weight: 800;
