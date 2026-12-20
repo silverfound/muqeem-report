@@ -13,14 +13,14 @@
   }
   body {
     margin: 0;
-    padding: 50px 0 25px 0;
+    padding: 48px 0 20px 0;
     background: #dcdcdc;
     font-family: Arial, Tahoma, "Segoe UI", sans-serif;
     color: #111;
-    font-size: 10px;
+    font-size: 11px;
   }
 
-  /* TOP PRINT BAR (hidden in print) */
+  /* TOP PRINT BAR */
   .print-bar {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -38,7 +38,7 @@
     background: #fff;
     color: #1f5c99;
     border: none;
-    padding: 7px 16px;
+    padding: 6px 16px;
     border-radius: 5px;
     font-weight: bold;
     font-size: 13px;
@@ -48,26 +48,26 @@
   /* A4 PAGE */
   .page {
     width: 210mm;
-    height: 296.8mm;
+    height: 297mm;
     background: #fff;
     margin: 0 auto 16px auto;
-    padding: 8mm 10mm 11mm 10mm;
+    padding: 6mm 9mm 0 9mm;
     position: relative;
     overflow: hidden;
     box-shadow: 0 3px 12px rgba(0,0,0,0.25);
   }
 
-  /* HEADER */
+  /* HEADER PAGE 1 */
   .header {
     position: relative;
-    height: 43mm;
+    height: 52mm;
   }
   .photo-box {
     position: absolute;
-    left: 0;
-    top: 0.5mm;
+    left: 1mm;
+    top: 2mm;
     width: 27mm;
-    height: 34mm;
+    height: 34.5mm;
     border: 1px solid #888;
     background: #f4f4f4;
     cursor: pointer;
@@ -91,41 +91,37 @@
     line-height: 1.35;
   }
 
+  /* BIGGER LOGOS + TITLE */
   .header-center-img {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    top: 0;
-    height: 40mm;
-    max-width: 120mm;
+    top: 0.5mm;
+    height: 43mm;
+    max-width: 134mm;
+    width: auto;
     object-fit: contain;
     pointer-events: none;
   }
 
   .ref-box {
     position: absolute;
-    right: 0;
-    top: 4mm;
+    right: 0.5mm;
+    top: 6mm;
     text-align: right;
-    line-height: 1.45;
+    line-height: 1.5;
   }
   .ref-label {
-    color: #1e5f9e;
+    color: #1c5d99;
     font-weight: 700;
-    font-size: 10.5px;
+    font-size: 12px;
   }
   .ref-num {
     font-weight: 700;
     color: #111;
-    font-size: 11px;
+    font-size: 13.5px;
     display: inline-block;
-    min-width: 28mm;
-  }
-
-  /* BLACK LINE UNDER TITLE */
-  .header-line {
-    border-bottom: 1px solid #333;
-    margin: 0 0 2.2mm 0;
+    min-width: 32mm;
   }
 
   /* COLUMNS */
@@ -133,46 +129,46 @@
     display: flex;
     justify-content: space-between;
     gap: 4.5mm;
+    margin-top: 0.5mm;
   }
-  .col-right, .col-left {
-    width: 49.2%;
-  }
+  .col-right { width: 47.2%; }
+  .col-left  { width: 45.8%; }
 
-  /* BLUE SECTION PILL */
+  /* BLUE SECTION PILL - SLIM */
   .sec-header {
-    background: #3f79b7;
+    background: #3b78b5;
     color: #fff;
-    border-radius: 7px;
-    padding: 1.5px 8px;
+    border-radius: 8px;
+    padding: 0 9px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-weight: 700;
-    font-size: 8.6px;
-    margin-top: 2.3mm;
-    margin-bottom: 1.1mm;
-    height: 13.5px;
+    font-size: 9.8px;
+    margin-top: 4.5mm;
+    margin-bottom: 1.8mm;
+    height: 14px;
   }
   .sec-header:first-child { margin-top: 0; }
 
-  /* DATA ROWS */
+  /* DATA ROWS - TALLER TO FILL PAGE LIKE ORIGINAL */
   .row-line {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.78mm 0;
-    border-bottom: 1px solid #d9d9d9;
-    min-height: 4.2mm;
+    padding: 1.25mm 0;
+    border-bottom: 1px solid #d5d5d5;
+    min-height: 7.35mm;
   }
   .en-label {
-    font-size: 8.6px;
+    font-size: 11.2px;
     color: #111;
     font-weight: 600;
     text-align: left;
-    flex: 0 0 39%;
+    flex: 0 0 40%;
   }
   .val {
-    font-size: 9px;
+    font-size: 11.4px;
     font-weight: 700;
     color: #111;
     text-align: center;
@@ -180,14 +176,14 @@
     outline: none;
     padding: 0 2px;
     border-radius: 2px;
-    min-height: 12px;
+    min-height: 15px;
   }
   .val:focus {
     background: #e9f4ff;
-    outline: 1px dashed #3f79b7;
+    outline: 1px dashed #3b78b5;
   }
   .ar-label {
-    font-size: 8.8px;
+    font-size: 11.4px;
     color: #111;
     font-weight: 700;
     text-align: right;
@@ -196,29 +192,29 @@
   }
 
   /* NAME BOXES */
-  .name-wrap { margin-bottom: 1mm; }
+  .name-wrap { margin-bottom: 1.5mm; }
   .ar-name-label {
     text-align: right;
-    font-size: 8.8px;
+    font-size: 11.2px;
     font-weight: 700;
-    margin-bottom: 1px;
+    margin-bottom: 1.8mm;
   }
   .en-name-label {
     text-align: left;
-    font-size: 8.6px;
+    font-size: 11.2px;
     font-weight: 600;
-    margin-top: 1.4mm;
-    margin-bottom: 1px;
+    margin-top: 2.8mm;
+    margin-bottom: 1.8mm;
   }
   .name-input {
     width: 100%;
-    border: 1px solid #444;
-    height: 16px;
-    line-height: 14px;
+    border: 1px solid #333;
+    height: 7.5mm;
+    line-height: 7mm;
     text-align: center;
-    font-size: 9px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 0 4px;
+    padding: 0 5px;
     outline: none;
     background: #fff;
   }
@@ -228,24 +224,24 @@
   .chk-group {
     display: inline-flex;
     align-items: center;
-    gap: 3.5px;
-    font-size: 8.5px;
+    gap: 5px;
+    font-size: 10.6px;
     font-weight: 700;
   }
   .chk {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    gap: 2.5px;
     cursor: pointer;
   }
   .chk .box {
-    width: 8.5px;
-    height: 8.5px;
+    width: 10px;
+    height: 10px;
     border: 1px solid #222;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 8px;
+    font-size: 9px;
     line-height: 1;
     background: #fff;
   }
@@ -257,64 +253,82 @@
 
   .sponsor-bottom {
     text-align: center;
-    font-size: 9px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 1.3mm 0;
+    padding: 3mm 0;
   }
 
   /* FOOTER PAGE 1 */
   .footer-wrap {
     position: absolute;
-    bottom: 15mm;
-    left: 10mm;
-    right: 10mm;
+    bottom: 30mm;
+    left: 11mm;
+    right: 11mm;
   }
   .footer-line {
     border-top: 1px solid #333;
-    margin-bottom: 2mm;
+    margin-bottom: 2.8mm;
   }
   .footer-ar {
     text-align: center;
-    font-size: 8.9px;
-    line-height: 1.55;
+    font-size: 11.2px;
+    line-height: 1.7;
     font-weight: 700;
     direction: rtl;
     color: #111;
   }
   .page-num {
     position: absolute;
-    bottom: 11mm;
-    left: 10.5mm;
-    font-size: 9px;
+    bottom: 25mm;
+    left: 11mm;
+    font-size: 11px;
     font-weight: 700;
     z-index: 5;
   }
 
-  /* WAVE FOOTER */
+  /* BIGGER WAVE FOOTER EXACT */
   .wave-footer {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 12mm;
+    height: 28mm;
     pointer-events: none;
   }
 
   /* PAGE 2 */
-  .page2 .header { height: 41mm; }
-  .page2 .header-center-img { height: 39mm; }
-  .page2 .header-line { margin-bottom: 2.5mm; }
+  .page2 .header {
+    height: 50mm;
+  }
+  .page2 .header-center-img {
+    top: 2mm;
+    height: 42mm;
+  }
+  .page2 .ref-box {
+    top: 8mm;
+  }
+  /* SHORT BLACK LINE UNDER TITLE (NOT FULL BLUE WIDTH) */
+  .title-short-line {
+    width: 86%;
+    margin: 0 auto 3.2mm auto;
+    border-top: 1px solid #333;
+  }
   .family-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 2.2mm 0;
-    border-bottom: 1px solid #ccc;
+    padding: 2.4mm 0;
+    border-bottom: 1px solid #bdbdbd;
+    min-height: 8mm;
   }
-  .family-row .val { font-size: 9.2px; }
+  .family-row .val { font-size: 11.6px; }
   .page2-single-line {
-    border-top: 1px solid #444;
-    margin-top: 0;
+    width: 100%;
+    border-top: 1px solid #333;
+    margin-top: 1.5mm;
+  }
+  .page2 .page-num {
+    bottom: 12mm;
   }
 
   /* PHOTO CROP MODAL */
@@ -404,7 +418,6 @@
       <div class="ref-num val" contenteditable="true">990029613822</div>
     </div>
   </div>
-  <div class="header-line"></div>
 
   <div class="columns">
     <!-- RIGHT COLUMN: PERSONAL INFO -->
@@ -678,9 +691,10 @@
 
   <div class="page-num">1</div>
 
-  <svg class="wave-footer" viewBox="0 0 800 100" preserveAspectRatio="none">
-    <path d="M0,62 Q230,102 580,42 L800,8 L800,100 L0,100 Z" fill="#3479bd"/>
-    <path d="M555,46 L800,8 L800,0 L638,0 Q605,26 555,46 Z" fill="#5b2a86"/>
+  <!-- BIGGER WAVE GRAPHIC EXACT -->
+  <svg class="wave-footer" viewBox="0 0 800 130" preserveAspectRatio="none">
+    <path d="M800,0 L610,0 Q560,42 470,78 L800,78 Z" fill="#5a2b82"/>
+    <path d="M0,86 Q200,118 450,92 Q640,72 800,64 L800,130 L0,130 Z" fill="#2d7bb8"/>
   </svg>
 </div>
 
@@ -693,9 +707,11 @@
       <div class="ref-num val" contenteditable="true">990029613822</div>
     </div>
   </div>
-  <div class="header-line"></div>
 
-  <div class="sec-header" style="margin-top: 1mm;">
+  <!-- SHORT BLACK LINE UNDER TITLE (BOTH SIDES INSET) -->
+  <div class="title-short-line"></div>
+
+  <div class="sec-header" style="margin-top: 0;">
     <span>Family Members</span>
     <span>أفراد الأسرة</span>
   </div>
@@ -725,7 +741,7 @@
   <div class="crop-box">
     <h3>Adjust / Crop Photo</h3>
     <div class="crop-canvas-wrap" id="canvasWrap">
-      <canvas id="cropCanvas" width="360" height="450"></canvas>
+      <canvas id="cropCanvas" width="350" height="440"></canvas>
     </div>
     <div class="crop-hint">Drag karke chehra center karein & Zoom adjust karein</div>
     <div class="crop-controls">
