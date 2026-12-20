@@ -65,8 +65,8 @@
     font-weight: 1000 !important;
   }
 
-  /* Lift all page content slightly on both pages; keep page numbers and footer wave fixed. */
-  .page > :not(.page-num):not(.wave-footer) {
+  /* Move each complete page upward without clipping its header contents. */
+  .page {
     position: relative;
     top: -10mm;
   }
