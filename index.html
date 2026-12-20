@@ -6,7 +6,7 @@
 <title>طلب تقرير مقيم - Muqeem Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   * {
@@ -30,7 +30,7 @@
   .ar-input,
   .ar-chk,
   .ref-label {
-    font-family: 'GE SS Two', 'Dubai', 'Almarai', 'Tajawal', Tahoma, Arial, sans-serif;
+    font-family: 'Noto Sans Arabic', 'Almarai', 'Tajawal', Tahoma, Arial, sans-serif;
   }
 
   /* TOP PRINT BAR */
@@ -200,13 +200,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.78mm 0;
+    padding: 0.9mm 0;
     border-bottom: 1px solid #d9d9d9;
-    min-height: 5.75mm;
+    min-height: 6.5mm;
     gap: 1.5px;
   }
   .en-label {
-    font-size: 9.5px;
+    font-size: 9.8px;
     color: #111;
     font-weight: 700;
     text-align: left;
@@ -215,8 +215,8 @@
     white-space: nowrap;
   }
   .val {
-    font-size: 9.8px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 600;
     color: #111;
     text-align: center;
     flex: 1;
@@ -225,16 +225,16 @@
     border-radius: 2px;
     min-height: 12px;
     white-space: nowrap;
-    font-family: 'Almarai', 'Tajawal', Arial, sans-serif;
+    font-family: 'Noto Sans Arabic', 'Almarai', 'Tajawal', Arial, sans-serif;
   }
   .val:focus {
     background: #e9f4ff;
     outline: 1px dashed #3b78b5;
   }
   .ar-label {
-    font-size: 9.8px;
+    font-size: 10px;
     color: #111;
-    font-weight: 800;
+    font-weight: 700;
     text-align: right;
     flex: 0 0 31%;
     direction: rtl;
@@ -343,10 +343,10 @@
 
   /* FOOTER PAGE 1 */
   .footer-wrap {
-    position: absolute;
-    bottom: 40mm;
-    left: 11mm;
-    right: 11mm;
+    position: relative;
+    left: auto;
+    right: auto;
+    margin: 8mm 1mm 0;
     z-index: 2;
   }
   .footer-line {
@@ -561,12 +561,12 @@
       <div class="row-line">
         <span class="en-label">Health Insurance</span>
         <span class="val" contenteditable="true">-</span>
-        <span class="ar-label">تاريخ انتهاء</span>
+        <span class="ar-label">التأمين الصحي</span>
       </div>
       <div class="row-line">
         <span class="en-label">Expiry Date</span>
         <span class="val" contenteditable="true"></span>
-        <span class="ar-label">التأمين الصحي</span>
+        <span class="ar-label">تاريخ الانتهاء</span>
       </div>
 
       <div class="sec-header">
@@ -781,7 +781,7 @@
       <div>مدة صلاحية السجل 30 يوماً اعتباراً من تاريخ الإصدار <span class="val" contenteditable="true" style="display:inline-block">04/10/2026</span> م</div>
       <div>يمكن التحقق من صحة السجل من خلال خدمة الاستعلام عبر أبشر وذلك باستخدام الرقم المرجعي</div>
       <div>على الرابط (www.absher.sa). البيانات المعروضة تشمل البيانات المسجلة أثناء عملية الإصدار</div>
-      <div>والطباعة، علماً أنه سيتم عرض البيانات المسجلة بالنظام عند الإستفسار.</div>
+      <div>والطباعة، علماً أنه سيتم عرض البيانات المسجلة بالنظام عند الاستفسار.</div>
     </div>
   </div>
 
