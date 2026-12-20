@@ -6,7 +6,7 @@
 <title>طلب تقرير مقيم - Muqeem Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Almarai:wght@400;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   * {
@@ -23,6 +23,7 @@
     font-size: 10px;
   }
 
+  /* Free Arabic typeface: IBM Plex Sans Arabic (OFL); used as the DIN Next LT Arabic alternative. */
   .ar-label,
   .ar-name-label,
   .footer-ar,
@@ -30,7 +31,7 @@
   .ar-input,
   .ar-chk,
   .ref-label {
-    font-family: 'DIN Next LT Arabic', 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+    font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
   }
 
   /* TOP PRINT BAR */
@@ -138,7 +139,7 @@
 
   /* Keep the reference number larger and bold despite the shared .val rule */
   .ref-num.val {
-    font-size: 23px;
+    font-size: 20px;
     font-weight: 800;
     color: #080808;
   }
@@ -254,8 +255,20 @@
 
   /* Match the darker, heavier Arabic labels in the original report */
   .col-right .ar-label {
+    font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+    font-size: 11px;
     font-weight: 800;
-    color: #080808;
+    color: #000;
+  }
+
+  /* Center only the Arabic-side tickable choices; leave English choices unchanged. */
+  .col-right .ar-chk {
+    justify-content: center;
+    gap: 7px;
+  }
+  .col-right .ar-chk .chk-group {
+    justify-content: center;
+    gap: 5px;
   }
 
   /* CHECKBOX ROWS - SINGLE LINE BOTH EN & AR */
@@ -281,8 +294,13 @@
     white-space: nowrap;
   }
 
-  /* Add space only between the right-column gender label and its choices */
-  .col-right .chk-row .ar-label {
+  /* Keep the English column untouched; adjust spacing only for Arabic tickable rows. */
+  .col-right .chk-row .ar-chk {
+    justify-content: center;
+    gap: 7px;
+  }
+  .col-right .chk-row .ar-chk .chk-group {
+    justify-content: center;
     gap: 5px;
   }
 
@@ -327,7 +345,7 @@
   .chk-group {
     display: inline-flex;
     align-items: center;
-    gap: 2.5px;
+    gap: 5px;
     font-size: 9px;
     font-weight: 700;
     white-space: nowrap;
@@ -336,7 +354,7 @@
   .chk {
     display: inline-flex;
     align-items: center;
-    gap: 1.5px;
+    gap: 2.5px;
     cursor: pointer;
   }
   .chk .box {
