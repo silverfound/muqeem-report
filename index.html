@@ -567,16 +567,51 @@
     .page:last-child { page-break-after: auto; break-after: auto; }
   }
 
-  /* Keep all text inside both pages at one uniform 12px size. */
+  /* Keep the general page typography unchanged; unify Arabic typography on both pages. */
   .page, .page * { font-size: 12px !important; }
+  .page .ar-label,
+  .page .ar-name-label,
+  .page .footer-ar,
+  .page .sponsor-bottom,
+  .page .ar-input,
+  .page .ar-chk,
+  .page .ref-label,
+  .page .val[lang="ar"] {
+    font-family: 'Cairo', Tahoma, Arial, sans-serif !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+  }
+  .page .iqama-issuance-row {
+    grid-template-columns: 34fr 32fr 34fr !important;
+    column-gap: 3px !important;
+  }
+  .page .chk-row .ar-chk {
+    gap: 6px !important;
+  }
+  .page .chk-row .ar-chk .chk-group {
+    gap: 9px !important;
+  }
 </style>
 </head>
 <body>
 
 <div class="print-bar">
   <div>📄 Fields edit karo, photo lagao, phir Print dabao</div>
-  <button onclick="window.print()">🖨️ Print / Save PDF</button>
+  <button onclick="printReport()">🖨️ Print / Save PDF</button>
 </div>
+
+<script>
+  async function printReport() {
+    try {
+      await document.fonts.load('700 11.5px Cairo', 'البيانات الشخصية كرتشي اصلي صالحة');
+      await document.fonts.ready;
+    } catch (error) {
+      // Continue with the configured fallback if the font service is unavailable.
+    }
+    window.print();
+  }
+</script>
 
 <!-- ================= PAGE 1 ================= -->
 <div class="page">
@@ -612,7 +647,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Passport Issuance Place</span>
-        <span class="val" contenteditable="true">كرتشي</span>
+        <span class="val" lang="ar" contenteditable="true">كرتشي</span>
         <span class="ar-label">مكان إصدار الجواز</span>
       </div>
       <div class="row-line">
@@ -627,7 +662,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Passport Status</span>
-        <span class="val" contenteditable="true">اصلي</span>
+        <span class="val" lang="ar" contenteditable="true">اصلي</span>
         <span class="ar-label">حالة الجواز</span>
       </div>
       <div class="row-line">
@@ -722,7 +757,7 @@
         <span class="ar-label">اسم الكفيل</span>
       </div>
       <div class="sponsor-bottom">
-        <span class="val" contenteditable="true">مؤسسة ابراهيم محمد منخلي</span>
+        <span class="val" lang="ar" contenteditable="true">مؤسسة ابراهيم محمد منخلي</span>
       </div>
     </div>
 
@@ -752,7 +787,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Iqama Status</span>
-        <span class="val" contenteditable="true">صالحة</span>
+        <span class="val" lang="ar" contenteditable="true">صالحة</span>
         <span class="ar-label">حالة الإقامة</span>
       </div>
       <div class="row-line">
@@ -767,17 +802,17 @@
       </div>
       <div class="row-line">
         <span class="en-label">Occupation</span>
-        <span class="val" contenteditable="true">عامل تحميل وتنزيل</span>
+        <span class="val" lang="ar" contenteditable="true">عامل تحميل وتنزيل</span>
         <span class="ar-label">المهنة</span>
       </div>
       <div class="row-line">
         <span class="en-label">Marital Status</span>
-        <span class="val" contenteditable="true">أعزب</span>
+        <span class="val" lang="ar" contenteditable="true">أعزب</span>
         <span class="ar-label">الحالة الاجتماعية</span>
       </div>
       <div class="row-line">
         <span class="en-label">Nationality</span>
-        <span class="val" contenteditable="true">باكستان</span>
+        <span class="val" lang="ar" contenteditable="true">باكستان</span>
         <span class="ar-label">الجنسية</span>
       </div>
       <div class="row-line">
@@ -787,7 +822,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Place of Birth</span>
-        <span class="val" contenteditable="true">باكستان</span>
+        <span class="val" lang="ar" contenteditable="true">باكستان</span>
         <span class="ar-label">مكان الميلاد</span>
       </div>
       <div class="row-line">
@@ -795,9 +830,9 @@
         <span class="val" contenteditable="true">01/01/2002</span>
         <span class="ar-label">تاريخ الميلاد</span>
       </div>
-      <div class="row-line">
+      <div class="row-line iqama-issuance-row">
         <span class="en-label">Iqama Issuance Place</span>
-        <span class="val" contenteditable="true" style="font-size:9px;">بوابة الوزارة الإلكترونية</span>
+        <span class="val" lang="ar" contenteditable="true" style="font-size:9px;">بوابة الوزارة الإلكترونية</span>
         <span class="ar-label">مكان إصدار الإقامة</span>
       </div>
 
@@ -837,7 +872,7 @@
 
       <div class="row-line">
         <span class="en-label">Religion</span>
-        <span class="val" contenteditable="true">الإسلام</span>
+        <span class="val" lang="ar" contenteditable="true">الإسلام</span>
         <span class="ar-label">الديانة</span>
       </div>
 
