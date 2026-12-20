@@ -133,15 +133,15 @@
   .ref-num {
     font-weight: 800;
     color: #080808;
-    font-size: 14px !important;
+    font-size: 12px !important;
     display: inline-block;
     min-width: 0;
-    margin-top: 2px;
+    margin-top: 4px;
   }
 
   /* Keep the reference label unchanged; reduce only the number and add a small gap. */
   .ref-num.val {
-    font-size: 14px !important;
+    font-size: 12px !important;
     font-weight: 800 !important;
     color: #080808;
   }
@@ -178,6 +178,17 @@
     padding: 0.7mm 0;
   }
   .col-right { width: 47.2%; margin-top: 2mm; }
+
+  /* Anchor every Arabic field label in the right column to the same paper-side edge. */
+  .col-right .row-line > .ar-label {
+    flex: 0 0 31%;
+    margin-left: auto;
+    text-align: right;
+    direction: rtl;
+  }
+  .col-right .row-line.chk-row > .ar-label {
+    flex-basis: 41%;
+  }
 
   /* BLUE SECTION PILL */
   .sec-header {
