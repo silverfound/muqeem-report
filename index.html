@@ -162,6 +162,7 @@
   .columns {
     position: relative;
     display: flex;
+    align-items: stretch;
     justify-content: space-between;
     gap: 5mm;
     margin-top: 0;
@@ -177,9 +178,18 @@
     border-left: 1px solid #333;
     transform: translateX(-50%);
   }
-  .col-left  { width: 47.2%; }
-  /* Both columns use the exact same shared row height and padding below. */
-  .col-right { width: 47.2%; margin-top: 0; }
+  /* Keep both columns on the same top and bottom edges. The shorter right
+     column distributes its existing rows evenly through the shared height. */
+  .col-left,
+  .col-right {
+    width: 47.2%;
+    display: flex;
+    flex-direction: column;
+  }
+  .col-right {
+    margin-top: 0;
+    justify-content: space-between;
+  }
 
   /* Match the same three-column proportions in BOTH sections.
      fr tracks account for the gaps, keeping every row inside its column. */
