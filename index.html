@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>طلب تقرير مقيم - Muqeem Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   * {
@@ -15,9 +18,19 @@
     margin: 0;
     padding: 48px 0 20px 0;
     background: #dcdcdc;
-    font-family: Arial, Tahoma, "Segoe UI", sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     color: #111;
-    font-size: 11px;
+    font-size: 10.5px;
+  }
+
+  /* Arabic Font Stack (GE SS Two / Dubai / Almarai / Tajawal) */
+  .ar-label,
+  .ar-name-label,
+  .footer-ar,
+  .sponsor-bottom,
+  .ar-input,
+  .ar-chk {
+    font-family: 'GE SS Two', 'Dubai', 'Almarai', 'Tajawal', Tahoma, Arial, sans-serif;
   }
 
   /* TOP PRINT BAR */
@@ -60,14 +73,14 @@
   /* HEADER PAGE 1 */
   .header {
     position: relative;
-    height: 44mm;
+    height: 46mm;
   }
   .photo-box {
     position: absolute;
-    left: 3mm;
-    top: 1mm;
-    width: 32mm;
-    height: 40.5mm;
+    left: 2mm;
+    top: 1.5mm;
+    width: 31mm;
+    height: 40mm;
     border: 1px solid #888;
     background: #f4f4f4;
     cursor: pointer;
@@ -96,8 +109,8 @@
     left: 50%;
     transform: translateX(-50%);
     top: 0;
-    height: 41.5mm;
-    max-width: 128mm;
+    height: 42.5mm;
+    max-width: 132mm;
     width: auto;
     object-fit: contain;
     pointer-events: none;
@@ -108,11 +121,11 @@
     right: 0;
     top: 6mm;
     text-align: right;
-    line-height: 1.5;
+    line-height: 1.45;
   }
   .ref-label {
     color: #1c5d99;
-    font-weight: 700;
+    font-weight: 800;
     font-size: 13.5px;
   }
   .ref-num {
@@ -123,110 +136,144 @@
     min-width: 35mm;
   }
 
-  /* SHORT INSET BLACK LINE UNDER TITLE (BOTH PAGES) */
-  .title-short-line {
-    width: 86%;
-    margin: 0 auto 2.8mm auto;
-    border-top: 1.2px solid #222;
-  }
-
   /* COLUMNS: LEFT = PASSPORT, RIGHT = PERSONAL */
   .columns {
     display: flex;
     justify-content: space-between;
     gap: 4.5mm;
-    margin-top: 0.5mm;
+    margin-top: 1mm;
     direction: ltr;
   }
   .col-left  { width: 47%; }
-  .col-right { width: 47.5%; }
+  .col-right { width: 47.8%; }
 
-  /* THICKER BLUE SECTION PILL (AS ORIGINAL) */
+  /* BLUE SECTION PILL WITH SHORTER BLACK LINE ABOVE */
   .sec-header {
+    position: relative;
     background: #3b78b5;
     color: #fff;
-    border-radius: 10px;
-    padding: 0 10px;
+    border-radius: 9px;
+    padding: 0 9px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-weight: 700;
-    font-size: 10.5px;
+    font-size: 10px;
     line-height: 1;
-    margin-top: 3mm;
-    margin-bottom: 1.2mm;
-    height: 20px;
+    margin-top: 4.6mm;
+    margin-bottom: 1.4mm;
+    height: 19px;
   }
-  .sec-header:first-child { margin-top: 0; }
+  .sec-header::before {
+    content: "";
+    position: absolute;
+    top: -2.2mm;
+    left: 6%;
+    right: 6%;
+    border-top: 1px solid #222;
+  }
+  .sec-header:first-child {
+    margin-top: 3.5mm;
+  }
 
-  /* DATA ROWS - BOLD & TALLER TO FILL PAGE LIKE ORIGINAL */
+  /* DATA ROWS */
   .row-line {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.3mm 0;
-    border-bottom: 1px solid #d6d6d6;
-    min-height: 6.85mm;
+    padding: 1.15mm 0;
+    border-bottom: 1px solid #d9d9d9;
+    min-height: 6.95mm;
+    gap: 2px;
   }
   .en-label {
-    font-size: 11px;
+    font-size: 10px;
     color: #111;
     font-weight: 700;
     text-align: left;
-    flex: 0 0 41%;
+    flex: 0 0 38%;
     line-height: 1.15;
+    white-space: nowrap;
   }
   .val {
-    font-size: 11.4px;
+    font-size: 10.3px;
     font-weight: 700;
     color: #111;
     text-align: center;
     flex: 1;
     outline: none;
-    padding: 0 2px;
+    padding: 0 1px;
     border-radius: 2px;
-    min-height: 14px;
+    min-height: 13px;
+    white-space: nowrap;
+    font-family: 'Almarai', 'Tajawal', Arial, sans-serif;
   }
   .val:focus {
     background: #e9f4ff;
     outline: 1px dashed #3b78b5;
   }
   .ar-label {
-    font-size: 11.4px;
+    font-size: 10.4px;
     color: #111;
-    font-weight: 700;
+    font-weight: 800;
     text-align: right;
-    flex: 0 0 29%;
+    flex: 0 0 33%;
     direction: rtl;
     line-height: 1.15;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px;
+    white-space: nowrap;
+  }
+
+  /* CHECKBOX ROWS - SINGLE LINE BOTH EN & AR */
+  .chk-row .en-label {
+    flex: 0 0 31%;
+    font-size: 9.8px;
+  }
+  .chk-row .val {
+    flex: 1;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .chk-row .ar-label {
+    flex: 0 0 41%;
+    font-size: 9.8px;
+    gap: 2.5px;
   }
 
   /* NAME BOXES */
-  .name-wrap { margin-bottom: 1.2mm; }
+  .name-wrap { margin-bottom: 0.6mm; }
   .ar-name-label {
     text-align: right;
-    font-size: 11.2px;
-    font-weight: 700;
-    margin-bottom: 1.5mm;
+    font-size: 10.4px;
+    font-weight: 800;
+    margin-bottom: 1.2mm;
   }
   .en-name-label {
     text-align: left;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
-    margin-top: 2.3mm;
-    margin-bottom: 1.5mm;
+    margin-top: 2mm;
+    margin-bottom: 1.2mm;
   }
   .name-input {
     width: 100%;
     border: 1px solid #333;
-    height: 7.2mm;
-    line-height: 6.6mm;
+    height: 6.6mm;
+    line-height: 6mm;
     text-align: center;
-    font-size: 11.4px;
+    font-size: 10.5px;
     font-weight: 700;
     padding: 0 4px;
     outline: none;
     background: #fff;
+  }
+  .ar-input {
+    font-size: 11px;
+    font-weight: 800;
   }
   .name-input:focus { background: #e9f4ff; }
 
@@ -234,9 +281,10 @@
   .chk-group {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-size: 10.8px;
+    gap: 3px;
+    font-size: 9.6px;
     font-weight: 700;
+    white-space: nowrap;
   }
   .chk {
     display: inline-flex;
@@ -245,13 +293,13 @@
     cursor: pointer;
   }
   .chk .box {
-    width: 10px;
-    height: 10px;
+    width: 9.5px;
+    height: 9.5px;
     border: 1px solid #222;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 9px;
+    font-size: 8.5px;
     line-height: 1;
     background: #fff;
   }
@@ -263,16 +311,18 @@
 
   .sponsor-bottom {
     text-align: center;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 1.8mm 0;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 1.6mm 0;
     color: #111;
   }
 
   /* FOOTER PAGE 1 */
   .footer-wrap {
-    margin-top: 6mm;
-    padding: 0 1mm;
+    position: absolute;
+    bottom: 48mm;
+    left: 11mm;
+    right: 11mm;
   }
   .footer-line {
     border-top: 1.2px solid #333;
@@ -280,41 +330,50 @@
   }
   .footer-ar {
     text-align: center;
-    font-size: 12px;
-    line-height: 1.7;
-    font-weight: 700;
+    font-size: 12.2px;
+    line-height: 1.68;
+    font-weight: 800;
     direction: rtl;
     color: #111;
   }
   .page-num {
     position: absolute;
-    bottom: 22mm;
-    left: 10mm;
+    bottom: 23mm;
+    left: 11mm;
     font-size: 11px;
     font-weight: 700;
     z-index: 5;
   }
 
-  /* SMOOTH ORIGINAL WAVE GRAPHIC */
+  /* SMOOTH ORIGINAL WAVE + PURPLE SWOOP */
   .wave-footer {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 36mm;
+    height: 44mm;
     pointer-events: none;
   }
 
   /* PAGE 2 */
   .page2 .header {
-    height: 42mm;
+    height: 44mm;
   }
   .page2 .header-center-img {
-    top: 1mm;
-    height: 40mm;
+    top: 1.5mm;
+    height: 41mm;
   }
   .page2 .ref-box {
-    top: 6mm;
+    top: 6.5mm;
+  }
+  .page2 .sec-header {
+    width: 100%;
+    margin: 8mm auto 2mm auto;
+  }
+  .page2 .sec-header::before {
+    top: -3.5mm;
+    left: 6%;
+    right: 6%;
   }
   .family-row {
     display: flex;
@@ -324,7 +383,7 @@
     border-bottom: 1px solid #bdbdbd;
     min-height: 7.4mm;
   }
-  .family-row .val { font-size: 11.4px; }
+  .family-row .val { font-size: 10.5px; }
   .page2-single-line {
     width: 100%;
     border-top: 1.2px solid #333;
@@ -422,11 +481,8 @@
     </div>
   </div>
 
-  <!-- SHORT BLACK LINE UNDER TITLE ON PAGE 1 -->
-  <div class="title-short-line"></div>
-
   <div class="columns">
-    <!-- LEFT COLUMN: PASSPORT / HEALTH / VEHICLES / HAJJ / SPONSOR -->
+    <!-- LEFT COLUMN -->
     <div class="col-left">
       <div class="sec-header">
         <span>Passport and visas information</span>
@@ -512,18 +568,19 @@
         <span>Hajj Information</span>
         <span>معلومات الحج</span>
       </div>
-      <div class="row-line">
+      <div class="row-line chk-row">
         <span class="en-label">Hajj Eligibility</span>
         <span class="val">
           <span class="chk-group">
-            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>Yes</span>
-            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>No</span>
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>Yes</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>No</span>
           </span>
         </span>
-        <span class="ar-label">أهلية الحج
-          <span class="chk-group" style="direction:ltr; margin-left:2px;">
-            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
-            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>لا</span>
+        <span class="ar-label ar-chk">
+          <span>أهلية الحج</span>
+          <span class="chk-group" style="direction:ltr;">
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>لا</span>
           </span>
         </span>
       </div>
@@ -552,7 +609,7 @@
       </div>
     </div>
 
-    <!-- RIGHT COLUMN: PERSONAL INFO -->
+    <!-- RIGHT COLUMN -->
     <div class="col-right">
       <div class="sec-header">
         <span>Personal Information</span>
@@ -561,7 +618,7 @@
 
       <div class="name-wrap">
         <div class="ar-name-label">الاسم بالعربية</div>
-        <input type="text" class="name-input" value="شاهد خان خان شاد ولي" style="direction:rtl;">
+        <input type="text" class="name-input ar-input" value="شاهد خان خان شاد ولي" style="direction:rtl;">
         <div class="en-name-label">Name in English</div>
         <input type="text" class="name-input" value="SHAHID KHAN  SHAH WALI KHAN">
       </div>
@@ -623,10 +680,11 @@
       </div>
       <div class="row-line">
         <span class="en-label">Iqama Issuance Place</span>
-        <span class="val" contenteditable="true">بوابة الوزارة الإلكترونية</span>
+        <span class="val" contenteditable="true" style="font-size:9.6px;">بوابة الوزارة الإلكترونية</span>
         <span class="ar-label">مكان إصدار الإقامة</span>
       </div>
-      <div class="row-line">
+
+      <div class="row-line chk-row">
         <span class="en-label">Gender</span>
         <span class="val">
           <span class="chk-group">
@@ -634,14 +692,16 @@
             <span class="chk" onclick="toggleChk(this)"><span class="box"></span>Female</span>
           </span>
         </span>
-        <span class="ar-label">الجنس
-          <span class="chk-group" style="direction:ltr; margin-left:2px;">
+        <span class="ar-label ar-chk">
+          <span>الجنس</span>
+          <span class="chk-group" style="direction:ltr;">
             <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>ذكر</span>
             <span class="chk" onclick="toggleChk(this)"><span class="box"></span>أنثى</span>
           </span>
         </span>
       </div>
-      <div class="row-line">
+
+      <div class="row-line chk-row">
         <span class="en-label">Inside Kingdom</span>
         <span class="val">
           <span class="chk-group">
@@ -649,19 +709,22 @@
             <span class="chk" onclick="toggleChk(this)"><span class="box"></span>No</span>
           </span>
         </span>
-        <span class="ar-label">داخل المملكة
-          <span class="chk-group" style="direction:ltr; margin-left:2px;">
+        <span class="ar-label ar-chk">
+          <span>داخل المملكة</span>
+          <span class="chk-group" style="direction:ltr;">
             <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
             <span class="chk" onclick="toggleChk(this)"><span class="box"></span>لا</span>
           </span>
         </span>
       </div>
+
       <div class="row-line">
         <span class="en-label">Religion</span>
         <span class="val" contenteditable="true">الإسلام</span>
         <span class="ar-label">الديانة</span>
       </div>
-      <div class="row-line">
+
+      <div class="row-line chk-row">
         <span class="en-label">Is there a finger print?</span>
         <span class="val">
           <span class="chk-group">
@@ -669,15 +732,17 @@
             <span class="chk" onclick="toggleChk(this)"><span class="box"></span>No</span>
           </span>
         </span>
-        <span class="ar-label">هل توجد بصمة؟
-          <span class="chk-group" style="direction:ltr; margin-left:2px;">
+        <span class="ar-label ar-chk">
+          <span>هل توجد بصمة؟</span>
+          <span class="chk-group" style="direction:ltr;">
             <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
             <span class="chk" onclick="toggleChk(this)"><span class="box"></span>لا</span>
           </span>
         </span>
       </div>
+
       <div class="row-line">
-        <span class="en-label">No. of Sponsorship Transfers</span>
+        <span class="en-label" style="font-size:9.4px;">No. of Sponsorship Transfers</span>
         <span class="val" contenteditable="true">0</span>
         <span class="ar-label">عدد مرات نقل الكفالة</span>
       </div>
@@ -697,10 +762,10 @@
 
   <div class="page-num">1</div>
 
-  <!-- SMOOTH ORIGINAL WAVE GRAPHIC -->
-  <svg class="wave-footer" viewBox="0 0 800 160" preserveAspectRatio="none">
-    <path d="M800,28 C700,55 600,115 500,152 L800,152 Z" fill="#5a2b82"/>
-    <path d="M0,142 C180,128 360,128 540,142 C640,150 720,145 800,138 L800,160 L0,160 Z" fill="#2e74b5"/>
+  <!-- SMOOTH ORIGINAL WAVE + SOFT PURPLE SWOOP -->
+  <svg class="wave-footer" viewBox="0 0 800 170" preserveAspectRatio="none">
+    <path d="M800,22 C690,48 570,112 440,156 L800,156 Z" fill="#5a2b82"/>
+    <path d="M0,126 C180,112 370,120 530,140 C650,155 735,158 800,154 L800,170 L0,170 Z" fill="#2e74b5"/>
   </svg>
 </div>
 
@@ -714,10 +779,7 @@
     </div>
   </div>
 
-  <!-- SHORT INSET BLACK LINE UNDER TITLE ON PAGE 2 -->
-  <div class="title-short-line"></div>
-
-  <div class="sec-header" style="margin-top: 0;">
+  <div class="sec-header">
     <span>Family Members</span>
     <span>أفراد الأسرة</span>
   </div>
