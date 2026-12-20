@@ -70,7 +70,7 @@
     height: 260mm;
     background: #fff;
     margin: 0 auto 16px auto;
-    padding: 3mm 10mm 0 10mm;
+    padding: 0mm 10mm 0 10mm;
     position: relative;
     overflow: hidden;
     box-shadow: 0 3px 12px rgba(0,0,0,0.25);
@@ -552,8 +552,8 @@
     .page:last-child { page-break-after: auto; break-after: auto; }
   }
 
-  /* Keep every text element inside both printed pages at one uniform size. */
-  .page, .page * { font-size: 13px !important; }
+  /* Keep all text inside both pages at one uniform 12px size. */
+  .page, .page * { font-size: 12px !important; }
 </style>
 </head>
 <body>
