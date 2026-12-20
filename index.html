@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @page { size: 210mm 260mm; margin: 0; }
+  @page { size: A4; margin: 0; }
   * {
     box-sizing: border-box;
     -webkit-print-color-adjust: exact !important;
@@ -65,15 +65,9 @@
     font-weight: 1000 !important;
   }
 
-  /* Move each complete page upward without clipping its header contents. */
-  .page {
-    position: relative;
-    top: -10mm;
-  }
-
-  .page {
+    .page {
     width: 210mm;
-    height: 260mm;
+    height: 296.5mm;
     background: #fff;
     margin: 0 auto 16px auto;
     padding: 0mm 10mm 0 10mm;
