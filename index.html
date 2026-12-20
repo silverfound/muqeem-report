@@ -179,15 +179,22 @@
   }
   .col-right { width: 47.2%; margin-top: 2mm; }
 
-  /* Keep right-column Arabic labels at the paper-side edge without changing typography. */
+  /* Use fixed columns in the right section so every Arabic field ends at the same paper-side edge. */
+  .col-right .row-line {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr) 31%;
+    column-gap: 1.5px;
+  }
+  .col-right .row-line.chk-row {
+    grid-template-columns: 28% minmax(0, 1fr) 41%;
+  }
   .col-right .row-line > .ar-label {
-    flex: 0 0 31%;
-    margin-left: auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    box-sizing: border-box;
     text-align: right;
     direction: rtl;
-  }
-  .col-right .row-line.chk-row > .ar-label {
-    flex-basis: 41%;
   }
 
   /* BLUE SECTION PILL */
