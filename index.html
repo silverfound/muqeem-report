@@ -5,10 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>طلب تقرير مقيم - Muqeem Report</title>
 <style>
-  @page {
-    size: A4;
-    margin: 0;
-  }
+  @page { size: A4; margin: 0; }
   * {
     box-sizing: border-box;
     -webkit-print-color-adjust: exact !important;
@@ -16,19 +13,17 @@
   }
   body {
     margin: 0;
-    padding: 55px 0 30px 0;
+    padding: 50px 0 25px 0;
     background: #dcdcdc;
     font-family: Arial, Tahoma, "Segoe UI", sans-serif;
     color: #111;
     font-size: 10px;
   }
 
-  /* PRINT BUTTON BAR */
+  /* TOP PRINT BAR (hidden in print) */
   .print-bar {
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    top: 0; left: 0; right: 0;
     background: #1f5c99;
     color: #fff;
     padding: 8px 14px;
@@ -49,15 +44,14 @@
     font-size: 13px;
     cursor: pointer;
   }
-  .print-bar button:active { transform: scale(0.97); }
 
   /* A4 PAGE */
   .page {
     width: 210mm;
-    height: 296.5mm;
+    height: 296.8mm;
     background: #fff;
     margin: 0 auto 16px auto;
-    padding: 8mm 10mm 10mm 10mm;
+    padding: 8mm 10mm 11mm 10mm;
     position: relative;
     overflow: hidden;
     box-shadow: 0 3px 12px rgba(0,0,0,0.25);
@@ -66,16 +60,15 @@
   /* HEADER */
   .header {
     position: relative;
-    height: 42mm;
-    margin-bottom: 1.5mm;
+    height: 43mm;
   }
   .photo-box {
     position: absolute;
     left: 0;
-    top: 1mm;
+    top: 0.5mm;
     width: 27mm;
     height: 34mm;
-    border: 1px solid #999;
+    border: 1px solid #888;
     background: #f4f4f4;
     cursor: pointer;
     display: flex;
@@ -103,8 +96,8 @@
     left: 50%;
     transform: translateX(-50%);
     top: 0;
-    height: 39mm;
-    max-width: 118mm;
+    height: 40mm;
+    max-width: 120mm;
     object-fit: contain;
     pointer-events: none;
   }
@@ -117,7 +110,7 @@
     line-height: 1.45;
   }
   .ref-label {
-    color: #235f9c;
+    color: #1e5f9e;
     font-weight: 700;
     font-size: 10.5px;
   }
@@ -127,6 +120,12 @@
     font-size: 11px;
     display: inline-block;
     min-width: 28mm;
+  }
+
+  /* BLACK LINE UNDER TITLE */
+  .header-line {
+    border-bottom: 1px solid #333;
+    margin: 0 0 2.2mm 0;
   }
 
   /* COLUMNS */
@@ -149,9 +148,9 @@
     justify-content: space-between;
     align-items: center;
     font-weight: 700;
-    font-size: 8.7px;
-    margin-top: 2.4mm;
-    margin-bottom: 1.2mm;
+    font-size: 8.6px;
+    margin-top: 2.3mm;
+    margin-bottom: 1.1mm;
     height: 13.5px;
   }
   .sec-header:first-child { margin-top: 0; }
@@ -161,19 +160,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.8mm 0;
+    padding: 0.78mm 0;
     border-bottom: 1px solid #d9d9d9;
-    min-height: 4.3mm;
+    min-height: 4.2mm;
   }
   .en-label {
-    font-size: 8.7px;
+    font-size: 8.6px;
     color: #111;
     font-weight: 600;
     text-align: left;
     flex: 0 0 39%;
   }
   .val {
-    font-size: 9.1px;
+    font-size: 9px;
     font-weight: 700;
     color: #111;
     text-align: center;
@@ -188,7 +187,7 @@
     outline: 1px dashed #3f79b7;
   }
   .ar-label {
-    font-size: 8.9px;
+    font-size: 8.8px;
     color: #111;
     font-weight: 700;
     text-align: right;
@@ -197,27 +196,27 @@
   }
 
   /* NAME BOXES */
-  .name-wrap { margin-bottom: 1.2mm; }
+  .name-wrap { margin-bottom: 1mm; }
   .ar-name-label {
     text-align: right;
-    font-size: 8.9px;
+    font-size: 8.8px;
     font-weight: 700;
     margin-bottom: 1px;
   }
   .en-name-label {
     text-align: left;
-    font-size: 8.7px;
+    font-size: 8.6px;
     font-weight: 600;
-    margin-top: 1.5mm;
+    margin-top: 1.4mm;
     margin-bottom: 1px;
   }
   .name-input {
     width: 100%;
     border: 1px solid #444;
-    height: 16.5px;
-    line-height: 15px;
+    height: 16px;
+    line-height: 14px;
     text-align: center;
-    font-size: 9.1px;
+    font-size: 9px;
     font-weight: 700;
     padding: 0 4px;
     outline: none;
@@ -229,8 +228,8 @@
   .chk-group {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    font-size: 8.7px;
+    gap: 3.5px;
+    font-size: 8.5px;
     font-weight: 700;
   }
   .chk {
@@ -258,20 +257,25 @@
 
   .sponsor-bottom {
     text-align: center;
-    font-size: 9.2px;
+    font-size: 9px;
     font-weight: 700;
-    padding: 1.5mm 0;
+    padding: 1.3mm 0;
   }
 
   /* FOOTER PAGE 1 */
+  .footer-wrap {
+    position: absolute;
+    bottom: 15mm;
+    left: 10mm;
+    right: 10mm;
+  }
   .footer-line {
-    border-top: 1px solid #555;
-    margin-top: 4mm;
-    margin-bottom: 2.2mm;
+    border-top: 1px solid #333;
+    margin-bottom: 2mm;
   }
   .footer-ar {
     text-align: center;
-    font-size: 9px;
+    font-size: 8.9px;
     line-height: 1.55;
     font-weight: 700;
     direction: rtl;
@@ -279,9 +283,9 @@
   }
   .page-num {
     position: absolute;
-    bottom: 10.5mm;
-    left: 11mm;
-    font-size: 9.5px;
+    bottom: 11mm;
+    left: 10.5mm;
+    font-size: 9px;
     font-weight: 700;
     z-index: 5;
   }
@@ -292,21 +296,26 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 11.5mm;
+    height: 12mm;
     pointer-events: none;
   }
 
   /* PAGE 2 */
-  .page2 .header { height: 39mm; }
-  .page2 .header-center-img { height: 37mm; }
+  .page2 .header { height: 41mm; }
+  .page2 .header-center-img { height: 39mm; }
+  .page2 .header-line { margin-bottom: 2.5mm; }
   .family-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 2.4mm 0;
+    padding: 2.2mm 0;
     border-bottom: 1px solid #ccc;
   }
-  .family-row .val { font-size: 9.5px; }
+  .family-row .val { font-size: 9.2px; }
+  .page2-single-line {
+    border-top: 1px solid #444;
+    margin-top: 0;
+  }
 
   /* PHOTO CROP MODAL */
   .modal-overlay {
@@ -329,11 +338,7 @@
     text-align: center;
     box-shadow: 0 6px 25px rgba(0,0,0,0.4);
   }
-  .crop-box h3 {
-    margin: 0 0 8px 0;
-    font-size: 14px;
-    color: #1f5c99;
-  }
+  .crop-box h3 { margin: 0 0 8px 0; font-size: 14px; color: #1f5c99; }
   .crop-canvas-wrap {
     position: relative;
     width: 180px;
@@ -345,12 +350,7 @@
     cursor: grab;
     touch-action: none;
   }
-  .crop-canvas-wrap:active { cursor: grabbing; }
-  #cropCanvas {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
+  #cropCanvas { width: 100%; height: 100%; display: block; }
   .crop-controls {
     margin: 10px 0;
     display: flex;
@@ -359,28 +359,14 @@
     font-size: 11px;
   }
   .crop-controls input[type="range"] { flex: 1; }
-  .crop-btns {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 8px;
-  }
+  .crop-btns { display: flex; gap: 8px; margin-top: 8px; }
   .crop-btns button {
-    flex: 1;
-    padding: 8px;
-    border: none;
-    border-radius: 5px;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 12px;
+    flex: 1; padding: 8px; border: none; border-radius: 5px;
+    font-weight: bold; cursor: pointer; font-size: 12px;
   }
   .btn-cancel { background: #ddd; color: #222; }
   .btn-set { background: #3f79b7; color: #fff; }
-  .crop-hint {
-    font-size: 10.5px;
-    color: #555;
-    margin-top: 4px;
-  }
+  .crop-hint { font-size: 10.5px; color: #555; margin-top: 4px; }
 
   @media print {
     body { background: #fff; padding: 0 !important; }
@@ -391,16 +377,12 @@
       page-break-after: always;
       break-after: page;
     }
-    .page:last-child {
-      page-break-after: auto;
-      break-after: auto;
-    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
   }
 </style>
 </head>
 <body>
 
-<!-- TOP PRINT BAR (PDF me nahi aayega) -->
 <div class="print-bar">
   <div>📄 Fields edit karo, photo lagao, phir Print dabao</div>
   <button onclick="window.print()">🖨️ Print / Save PDF</button>
@@ -409,7 +391,7 @@
 <!-- ================= PAGE 1 ================= -->
 <div class="page">
   <div class="header">
-    <div class="photo-box" onclick="document.getElementById('photoInput').click()" title="Click to upload & crop photo">
+    <div class="photo-box" onclick="document.getElementById('photoInput').click()">
       <img id="photoPreview" alt="Photo">
       <div class="photo-placeholder" id="photoPlaceholder">Click to<br>Upload Photo<br>(Auto Crop)</div>
       <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="startCrop(event)">
@@ -422,8 +404,10 @@
       <div class="ref-num val" contenteditable="true">990029613822</div>
     </div>
   </div>
+  <div class="header-line"></div>
 
   <div class="columns">
+    <!-- RIGHT COLUMN: PERSONAL INFO -->
     <div class="col-right">
       <div class="sec-header">
         <span>Personal Information</span>
@@ -554,6 +538,7 @@
       </div>
     </div>
 
+    <!-- LEFT COLUMN: SECTIONS -->
     <div class="col-left">
       <div class="sec-header">
         <span>Passport and visas information</span>
@@ -643,14 +628,14 @@
         <span class="en-label">Hajj Eligibility</span>
         <span class="val">
           <span class="chk-group">
-            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>Yes</span>
-            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>No</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>Yes</span>
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>No</span>
           </span>
         </span>
         <span class="ar-label">أهلية الحج
           <span class="chk-group" style="direction:ltr; margin-left:2px;">
-            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
-            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>لا</span>
+            <span class="chk" onclick="toggleChk(this)"><span class="box"></span>نعم</span>
+            <span class="chk checked" onclick="toggleChk(this)"><span class="box"></span>لا</span>
           </span>
         </span>
       </div>
@@ -680,12 +665,15 @@
     </div>
   </div>
 
-  <div class="footer-line"></div>
-  <div class="footer-ar">
-    <div>مدة صلاحية السجل 30 يوماً اعتباراً من تاريخ الإصدار <span class="val" contenteditable="true" style="display:inline-block">04/10/2026</span> م</div>
-    <div>يمكن التحقق من صحة السجل من خلال خدمة الاستعلام عبر أبشر وذلك باستخدام الرقم المرجعي</div>
-    <div>على الرابط (www.absher.sa). البيانات المعروضة تشمل البيانات المسجلة أثناء عملية الإصدار</div>
-    <div>والطباعة، علماً أنه سيتم عرض البيانات المسجلة بالنظام عند الإستفسار.</div>
+  <!-- FOOTER -->
+  <div class="footer-wrap">
+    <div class="footer-line"></div>
+    <div class="footer-ar">
+      <div>مدة صلاحية السجل 30 يوماً اعتباراً من تاريخ الإصدار <span class="val" contenteditable="true" style="display:inline-block">04/10/2026</span> م</div>
+      <div>يمكن التحقق من صحة السجل من خلال خدمة الاستعلام عبر أبشر وذلك باستخدام الرقم المرجعي</div>
+      <div>على الرابط (www.absher.sa). البيانات المعروضة تشمل البيانات المسجلة أثناء عملية الإصدار</div>
+      <div>والطباعة، علماً أنه سيتم عرض البيانات المسجلة بالنظام عند الإستفسار.</div>
+    </div>
   </div>
 
   <div class="page-num">1</div>
@@ -705,8 +693,9 @@
       <div class="ref-num val" contenteditable="true">990029613822</div>
     </div>
   </div>
+  <div class="header-line"></div>
 
-  <div class="sec-header" style="margin-top: 4mm;">
+  <div class="sec-header" style="margin-top: 1mm;">
     <span>Family Members</span>
     <span>أفراد الأسرة</span>
   </div>
@@ -726,12 +715,12 @@
     <span class="val" contenteditable="true">0</span>
     <span class="ar-label">عدد أفراد الأسرة خارج المملكة</span>
   </div>
+  <div class="page2-single-line"></div>
 
-  <div class="footer-line" style="margin-top:3mm;"></div>
   <div class="page-num">2</div>
 </div>
 
-<!-- ================= PHOTO CROP MODAL ================= -->
+<!-- PHOTO CROP MODAL -->
 <div class="modal-overlay" id="cropModal">
   <div class="crop-box">
     <h3>Adjust / Crop Photo</h3>
@@ -751,9 +740,7 @@
 </div>
 
 <script>
-  function toggleChk(el) {
-    el.classList.toggle('checked');
-  }
+  function toggleChk(el) { el.classList.toggle('checked'); }
 
   const cropModal = document.getElementById('cropModal');
   const canvas = document.getElementById('cropCanvas');
@@ -762,12 +749,8 @@
   const canvasWrap = document.getElementById('canvasWrap');
 
   let cropImg = new Image();
-  let baseScale = 1;
-  let zoom = 1;
-  let offsetX = 0;
-  let offsetY = 0;
-  let isDragging = false;
-  let startX = 0, startY = 0;
+  let baseScale = 1, zoom = 1, offsetX = 0, offsetY = 0;
+  let isDragging = false, startX = 0, startY = 0;
 
   function startCrop(event) {
     const file = event.target.files[0];
@@ -779,8 +762,7 @@
         const scaleX = canvas.width / cropImg.width;
         const scaleY = canvas.height / cropImg.height;
         baseScale = Math.max(scaleX, scaleY);
-        zoom = 1;
-        zoomRange.value = 1;
+        zoom = 1; zoomRange.value = 1;
         offsetX = (canvas.width - cropImg.width * baseScale * zoom) / 2;
         offsetY = (canvas.height - cropImg.height * baseScale * zoom) / 2;
         cropModal.classList.add('active');
@@ -795,19 +777,16 @@
   function drawCrop() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const scale = baseScale * zoom;
-    const w = cropImg.width * scale;
-    const h = cropImg.height * scale;
-    ctx.drawImage(cropImg, offsetX, offsetY, w, h);
+    ctx.drawImage(cropImg, offsetX, offsetY, cropImg.width * scale, cropImg.height * scale);
   }
 
   zoomRange.addEventListener('input', function() {
-    const centerX = canvas.width / 2;
-    const centerY = canvas.height / 2;
+    const cx = canvas.width / 2, cy = canvas.height / 2;
     const oldZoom = zoom;
     zoom = parseFloat(zoomRange.value);
     const ratio = zoom / oldZoom;
-    offsetX = centerX - (centerX - offsetX) * ratio;
-    offsetY = centerY - (centerY - offsetY) * ratio;
+    offsetX = cx - (cx - offsetX) * ratio;
+    offsetY = cy - (cy - offsetY) * ratio;
     drawCrop();
   });
 
@@ -824,14 +803,12 @@
   canvasWrap.addEventListener('mousedown', e => {
     isDragging = true;
     const p = getPointerPos(e);
-    startX = p.x - offsetX;
-    startY = p.y - offsetY;
+    startX = p.x - offsetX; startY = p.y - offsetY;
   });
   window.addEventListener('mousemove', e => {
     if (!isDragging) return;
     const p = getPointerPos(e);
-    offsetX = p.x - startX;
-    offsetY = p.y - startY;
+    offsetX = p.x - startX; offsetY = p.y - startY;
     drawCrop();
   });
   window.addEventListener('mouseup', () => { isDragging = false; });
@@ -840,8 +817,7 @@
     if (e.touches.length === 1) {
       isDragging = true;
       const p = getPointerPos(e);
-      startX = p.x - offsetX;
-      startY = p.y - offsetY;
+      startX = p.x - offsetX; startY = p.y - offsetY;
     }
   }, {passive: true});
 
@@ -849,8 +825,7 @@
     if (!isDragging || e.touches.length !== 1) return;
     e.preventDefault();
     const p = getPointerPos(e);
-    offsetX = p.x - startX;
-    offsetY = p.y - startY;
+    offsetX = p.x - startX; offsetY = p.y - startY;
     drawCrop();
   }, {passive: false});
 
@@ -865,9 +840,7 @@
     cropModal.classList.remove('active');
   }
 
-  function closeCrop() {
-    cropModal.classList.remove('active');
-  }
+  function closeCrop() { cropModal.classList.remove('active'); }
 </script>
 
 </body>
