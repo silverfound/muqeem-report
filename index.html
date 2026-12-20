@@ -16,12 +16,40 @@
   }
   body {
     margin: 0;
-    padding: 12px 0 30px 0;
+    padding: 55px 0 30px 0;
     background: #dcdcdc;
     font-family: Arial, Tahoma, "Segoe UI", sans-serif;
     color: #111;
     font-size: 10px;
   }
+
+  /* PRINT BUTTON BAR */
+  .print-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #1f5c99;
+    color: #fff;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 999;
+    font-size: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .print-bar button {
+    background: #fff;
+    color: #1f5c99;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .print-bar button:active { transform: scale(0.97); }
 
   /* A4 PAGE */
   .page {
@@ -355,8 +383,8 @@
   }
 
   @media print {
-    body { background: #fff; padding: 0; }
-    .modal-overlay { display: none !important; }
+    body { background: #fff; padding: 0 !important; }
+    .print-bar, .modal-overlay { display: none !important; }
     .page {
       margin: 0;
       box-shadow: none;
@@ -372,20 +400,23 @@
 </head>
 <body>
 
+<!-- TOP PRINT BAR (PDF me nahi aayega) -->
+<div class="print-bar">
+  <div>📄 Fields edit karo, photo lagao, phir Print dabao</div>
+  <button onclick="window.print()">🖨️ Print / Save PDF</button>
+</div>
+
 <!-- ================= PAGE 1 ================= -->
 <div class="page">
   <div class="header">
-    <!-- PHOTO BOX -->
     <div class="photo-box" onclick="document.getElementById('photoInput').click()" title="Click to upload & crop photo">
       <img id="photoPreview" alt="Photo">
       <div class="photo-placeholder" id="photoPlaceholder">Click to<br>Upload Photo<br>(Auto Crop)</div>
       <input type="file" id="photoInput" accept="image/*" style="display:none" onchange="startCrop(event)">
     </div>
 
-    <!-- PERMANENT LOGOS + TITLE IMAGE -->
     <img src="header.png" class="header-center-img" alt="طلب تقرير مقيم">
 
-    <!-- REF NUMBER -->
     <div class="ref-box">
       <div class="ref-label">الرقم المرجعي :</div>
       <div class="ref-num val" contenteditable="true">990029613822</div>
@@ -393,7 +424,6 @@
   </div>
 
   <div class="columns">
-    <!-- RIGHT COLUMN: PERSONAL INFO -->
     <div class="col-right">
       <div class="sec-header">
         <span>Personal Information</span>
@@ -524,7 +554,6 @@
       </div>
     </div>
 
-    <!-- LEFT COLUMN: SECTIONS -->
     <div class="col-left">
       <div class="sec-header">
         <span>Passport and visas information</span>
@@ -651,7 +680,6 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
   <div class="footer-line"></div>
   <div class="footer-ar">
     <div>مدة صلاحية السجل 30 يوماً اعتباراً من تاريخ الإصدار <span class="val" contenteditable="true" style="display:inline-block">04/10/2026</span> م</div>
@@ -662,7 +690,6 @@
 
   <div class="page-num">1</div>
 
-  <!-- WAVE FOOTER GRAPHIC -->
   <svg class="wave-footer" viewBox="0 0 800 100" preserveAspectRatio="none">
     <path d="M0,62 Q230,102 580,42 L800,8 L800,100 L0,100 Z" fill="#3479bd"/>
     <path d="M555,46 L800,8 L800,0 L638,0 Q605,26 555,46 Z" fill="#5b2a86"/>
