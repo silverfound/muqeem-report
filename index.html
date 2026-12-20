@@ -127,14 +127,14 @@
   .ref-label {
     color: #1c5d99;
     font-weight: 800;
-    font-size: 15px;
+    font-size: 13px;
   }
   .ref-num {
     font-weight: 700;
     color: #111;
     font-size: 19px;
     display: inline-block;
-    min-width: 34mm;
+    min-width: 0;
   }
 
   /* Keep the reference number bold, slightly smaller for a cleaner fit. */
@@ -187,8 +187,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-weight: 700;
-    font-size: 9.5px;
+    font-weight: 800;
+    font-size: 13px;
     line-height: 1;
     margin-top: 3.8mm;
     margin-bottom: 1mm;
@@ -217,9 +217,9 @@
     gap: 1.5px;
   }
   .en-label {
-    font-size: 9.8px;
+    font-size: 13px;
     color: #111;
-    font-weight: 700;
+    font-weight: 800;
     text-align: left;
     flex: 0 0 40%;
     line-height: 1.15;
@@ -243,7 +243,7 @@
     outline: 1px dashed #3b78b5;
   }
   .ar-label {
-    font-size: 15px;
+    font-size: 13px;
     color: #000;
     font-weight: 800;
     text-align: right;
@@ -256,7 +256,7 @@
   /* Match the darker, heavier Arabic labels in the original report */
   .col-right .ar-label {
     font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 800;
     color: #000;
   }
@@ -274,7 +274,8 @@
   /* CHECKBOX ROWS - SINGLE LINE BOTH EN & AR */
   .chk-row .en-label {
     flex: 0 0 28%;
-    font-size: 9px;
+    font-size: 13px;
+    font-weight: 800;
   }
   .chk-row .val {
     flex: 1;
@@ -284,7 +285,8 @@
   }
   .chk-row .ar-label {
     flex: 0 0 41%;
-    font-size: 9px;
+    font-size: 13px;
+    font-weight: 800;
     display: inline-flex;
     flex-direction: row;
     align-items: center;
@@ -295,16 +297,16 @@
   }
 
   .col-right .chk-row .ar-label {
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 800;
   }
-  .col-right .chk-row .ar-chk .chk-group { font-size: 15px; }
+  .col-right .chk-row .ar-chk .chk-group { font-size: 13px; font-weight: 800; }
 
   /* NAME BOXES */
   .name-wrap { margin-bottom: 0.4mm; }
   .ar-name-label {
     text-align: right;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 800;
     margin-bottom: 1mm;
     direction: rtl;
@@ -312,7 +314,7 @@
   .en-name-label {
     text-align: left;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 10.5px;
+    font-size: 13px;
     font-weight: 800;
     margin-top: 1.6mm;
     margin-bottom: 1mm;
@@ -332,7 +334,7 @@
   }
   .ar-input {
     font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 800;
   }
   .name-input:focus { background: #e9f4ff; }
@@ -342,8 +344,8 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-size: 9px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 800;
     white-space: nowrap;
     direction: ltr;
   }
@@ -372,7 +374,7 @@
 
   .sponsor-bottom {
     text-align: center;
-    font-size: 15px;
+    font-size: 13px;
     font-weight: 800;
     padding: 1.2mm 0;
     color: #111;
@@ -393,7 +395,7 @@
   }
   .footer-ar {
     text-align: center;
-    font-size: 15px;
+    font-size: 13px;
     line-height: 1.62;
     font-weight: 800;
     direction: rtl;
