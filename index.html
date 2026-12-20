@@ -325,6 +325,14 @@
     font-size: 12px;
     font-weight: 700;
   }
+  /* Fine alignment for the fingerprint row only. */
+  .col-right .chk-row .en-label {
+    transform: translateY(-1mm);
+  }
+  .col-right .chk-row .ar-label {
+    transform: translateX(-1.5mm);
+    gap: 5px;
+  }
   .col-right .chk-row .ar-chk .chk-group { font-size: 12px; font-weight: 700; }
 
   /* NAME BOXES */
@@ -832,7 +840,7 @@
       </div>
 
       <div class="row-line">
-        <span class="en-label" style="font-size:8.8px;">No. of Sponsorship Transfers</span>
+        <span class="en-label">No. of Sponsorship Transfers</span>
         <span class="val" contenteditable="true">0</span>
         <span class="ar-label">عدد مرات نقل الكفالة</span>
       </div>
