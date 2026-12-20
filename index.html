@@ -131,7 +131,7 @@
   .ref-num {
     font-weight: 700;
     color: #111;
-    font-size: 17px;
+    font-size: 19px;
     display: inline-block;
     min-width: 34mm;
   }
@@ -163,7 +163,7 @@
     transform: translateX(-50%);
   }
   .col-left  { width: 47.2%; }
-  .col-right { width: 47.2%; }
+  .col-right { width: 47.2%; margin-top: 2mm; }
 
   /* BLUE SECTION PILL */
   .sec-header {
@@ -184,12 +184,7 @@
   }
   /* Sub-sections ke upar chhoti inset black line (gap ke sath) */
   .sec-header:not(.no-top-line)::before {
-    content: "";
-    position: absolute;
-    top: -2.3mm;
-    left: 5%;
-    right: 5%;
-    border-top: 1px solid #222;
+    content: none;
   }
   .sec-header.no-top-line {
     margin-top: 0;
@@ -201,7 +196,6 @@
     align-items: center;
     justify-content: space-between;
     padding: 0.9mm 0;
-    border-bottom: 1px solid #d9d9d9;
     min-height: 6.5mm;
     gap: 1.5px;
   }
