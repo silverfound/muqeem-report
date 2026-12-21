@@ -538,6 +538,18 @@
 
   /* PAGE 2: typography and blue section bars inherit the exact shared
      page styles above; only page-2-specific geometry remains here. */
+  /* PAGE 2: apply the same full-page vertical distribution principle as page 1.
+     Keep the header and first family row at the top; spread the remaining rows
+     through the available A4 height, reserving 15mm above the wave. */
+  .page2 {
+    height: 297mm;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 15mm;
+  }
+  .page2 .family-row {
+    flex: 1 1 0;
+  }
   .page2 .header {
     height: 42mm;
   }
