@@ -6,7 +6,7 @@
 <title>طلب تقرير مقيم - Muqeem Report</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
   @page { size: A4; margin: 0; }
   * {
@@ -23,7 +23,7 @@
     font-size: 10px;
   }
 
-  /* Use Cairo only so the report font is consistent on every device. */
+  /* Use Noto Naskh Arabic only so the report font is consistent on every device. */
   .ar-label,
   .ar-name-label,
   .footer-ar,
@@ -31,7 +31,7 @@
   .ar-input,
   .ar-chk,
   .ref-label {
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Noto Naskh Arabic', sans-serif;
   }
 
   /* TOP PRINT BAR */
@@ -154,7 +154,7 @@
   /* ONLY ONE SHORT CONTINUOUS BLACK LINE ABOVE TOP BLUE PILLS */
   .title-short-line {
     width: 86%;
-    margin: 0.5mm auto 3mm auto;
+    margin: 0.5mm auto 1mm auto;
     border-top: 1px solid #222;
   }
 
@@ -165,7 +165,7 @@
     align-items: stretch;
     justify-content: space-between;
     gap: 5mm;
-    margin-top: -1.5mm;
+    margin-top: 1.5mm;
     direction: ltr;
     padding-bottom: 1mm;
   }
@@ -173,8 +173,8 @@
     content: "";
     position: absolute;
     left: 50%;
-    top: 0;
-    bottom: 0;
+    top: 3mm;
+    bottom: 2mm;
     border-left: 1px solid #333;
     transform: translateX(-50%);
   }
@@ -196,8 +196,8 @@
   .col-left .row-line,
   .col-right .row-line {
     display: grid;
-    grid-template-columns: 40fr 29fr 31fr;
-    column-gap: 2px;
+    grid-template-columns: 30fr 25fr 28fr;
+    column-gap: 4px;
   }
   .col-left .row-line.chk-row,
   .col-right .row-line.chk-row {
@@ -248,8 +248,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.9mm 0;
-    min-height: 6.4mm;
+    padding: 0.5mm 0;
+    min-height: 6.0mm;
     gap: 1.5px;
   }
   .en-label {
@@ -273,14 +273,14 @@
     border-radius: 2px;
     min-height: 12px;
     white-space: nowrap;
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Noto Naskh Arabic', sans-serif;
   }
   .val:focus {
     background: #e9f4ff;
     outline: 1px dashed #3b78b5;
   }
   .ar-label {
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Noto Naskh Arabic', sans-serif;
     font-size: 13px;
     color: #000;
     font-weight: 700;
@@ -380,7 +380,7 @@
     background: #fff;
   }
   .ar-input {
-    font-family: 'Cairo', sans-serif;
+    font-family: 'Noto Naskh Arabic', sans-serif;
     font-size: 13px;
     font-weight: 700;
   }
@@ -439,9 +439,9 @@
     z-index: 2;
   }
   .footer-line {
-    width: 100%;
+    width: 86%;
     border-top: 1px solid #333;
-    margin-bottom: 2.4mm;
+    margin: 0 auto 2.4mm;
   }
   .footer-ar {
     width: 100%;
@@ -464,7 +464,8 @@
   /* SMOOTH WAVE + PURPLE WEDGE */
   .wave-footer {
     position: absolute;
-    bottom: 0;
+    display: block;
+    bottom: 10mm;
     left: 0;
     width: 100%;
     height: 48mm;
@@ -567,16 +568,73 @@
     .page:last-child { page-break-after: auto; break-after: auto; }
   }
 
-  /* Keep all text inside both pages at one uniform 12px size. */
+  /* Keep the general page typography unchanged; unify Arabic typography on both pages. */
   .page, .page * { font-size: 12px !important; }
+  .page .ar-label,
+  .page .ar-name-label,
+  .page .footer-ar,
+  .page .sponsor-bottom,
+  .page .ar-input,
+  .page .ar-chk,
+  .page .ref-label,
+  .page .val[lang="ar"],
+  .page .sec-header span:last-child {
+    font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 1000 !important;
+    color: #333333 !important;
+    -webkit-text-stroke: 0.30px currentColor;
+    line-height: 1.2 !important;
+  }
+  .page .iqama-issuance-row {
+    grid-template-columns: 34fr 40fr 26fr !important;
+    column-gap: 4px !important;
+  }
+  /* Give the four first-page Arabic footer lines a little breathing room. */
+  .page .footer-ar {
+    line-height: 1.65 !important;
+  }
+
+  /* Restore the original blue reference label and white Arabic text on blue section bars. */
+  .page .ref-label {
+    color: #1c5d99 !important;
+  }
+  .page .sec-header span:last-child {
+    color: #fff !important;
+  }
+  /* Keep every Arabic value at the same Noto Naskh size and weight for a fair comparison. */
+  .page .iqama-issuance-row .val[lang="ar"] {
+    font-size: 13px !important;
+    font-weight: 1000 !important;
+    -webkit-text-stroke: 0.30px currentColor;
+    letter-spacing: 0;
+  }
+  .page .chk-row .ar-chk {
+    gap: 10px !important;
+  }
+  .page .chk-row .ar-chk .chk-group {
+    gap: 7px !important;
+  }
 </style>
 </head>
 <body>
 
 <div class="print-bar">
   <div>📄 Fields edit karo, photo lagao, phir Print dabao</div>
-  <button onclick="window.print()">🖨️ Print / Save PDF</button>
+  <button onclick="printReport()">🖨️ Print / Save PDF</button>
 </div>
+
+<script>
+  async function printReport() {
+    try {
+      await document.fonts.load('1000 13px Noto Naskh Arabic', 'البيانات الشخصية كرتشي اصلي صالحة');
+      await document.fonts.ready;
+    } catch (error) {
+      // Continue with the configured fallback if the font service is unavailable.
+    }
+    window.print();
+  }
+</script>
 
 <!-- ================= PAGE 1 ================= -->
 <div class="page">
@@ -612,7 +670,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Passport Issuance Place</span>
-        <span class="val" contenteditable="true">كرتشي</span>
+        <span class="val" lang="ar" contenteditable="true">كرتشي</span>
         <span class="ar-label">مكان إصدار الجواز</span>
       </div>
       <div class="row-line">
@@ -627,7 +685,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Passport Status</span>
-        <span class="val" contenteditable="true">اصلي</span>
+        <span class="val" lang="ar" contenteditable="true">اصلي</span>
         <span class="ar-label">حالة الجواز</span>
       </div>
       <div class="row-line">
@@ -722,7 +780,7 @@
         <span class="ar-label">اسم الكفيل</span>
       </div>
       <div class="sponsor-bottom">
-        <span class="val" contenteditable="true">مؤسسة ابراهيم محمد منخلي</span>
+        <span class="val" lang="ar" contenteditable="true">مؤسسة ابراهيم محمد منخلي</span>
       </div>
     </div>
 
@@ -752,7 +810,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Iqama Status</span>
-        <span class="val" contenteditable="true">صالحة</span>
+        <span class="val" lang="ar" contenteditable="true">صالحة</span>
         <span class="ar-label">حالة الإقامة</span>
       </div>
       <div class="row-line">
@@ -767,17 +825,17 @@
       </div>
       <div class="row-line">
         <span class="en-label">Occupation</span>
-        <span class="val" contenteditable="true">عامل تحميل وتنزيل</span>
+        <span class="val" lang="ar" contenteditable="true">عامل تحميل وتنزيل</span>
         <span class="ar-label">المهنة</span>
       </div>
       <div class="row-line">
         <span class="en-label">Marital Status</span>
-        <span class="val" contenteditable="true">أعزب</span>
+        <span class="val" lang="ar" contenteditable="true">أعزب</span>
         <span class="ar-label">الحالة الاجتماعية</span>
       </div>
       <div class="row-line">
         <span class="en-label">Nationality</span>
-        <span class="val" contenteditable="true">باكستان</span>
+        <span class="val" lang="ar" contenteditable="true">باكستان</span>
         <span class="ar-label">الجنسية</span>
       </div>
       <div class="row-line">
@@ -787,7 +845,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Place of Birth</span>
-        <span class="val" contenteditable="true">باكستان</span>
+        <span class="val" lang="ar" contenteditable="true">باكستان</span>
         <span class="ar-label">مكان الميلاد</span>
       </div>
       <div class="row-line">
@@ -795,9 +853,9 @@
         <span class="val" contenteditable="true">01/01/2002</span>
         <span class="ar-label">تاريخ الميلاد</span>
       </div>
-      <div class="row-line">
+      <div class="row-line iqama-issuance-row">
         <span class="en-label">Iqama Issuance Place</span>
-        <span class="val" contenteditable="true" style="font-size:9px;">بوابة الوزارة الإلكترونية</span>
+        <span class="val" lang="ar" contenteditable="true" style="font-size:9px;">بوابة الوزارة الإلكترونية</span>
         <span class="ar-label">مكان إصدار الإقامة</span>
       </div>
 
@@ -837,7 +895,7 @@
 
       <div class="row-line">
         <span class="en-label">Religion</span>
-        <span class="val" contenteditable="true">الإسلام</span>
+        <span class="val" lang="ar" contenteditable="true">الإسلام</span>
         <span class="ar-label">الديانة</span>
       </div>
 
@@ -881,9 +939,9 @@
 
   <!-- WAVE FOOTER -->
   <svg class="wave-footer" viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true">
-    <!-- Narrow curved purple corner, matching the original report's right-side accent -->
-    <path d="M800,-10 C755,50 680,100 595,128 C570,141 550,148 525,150 L800,150 Z" fill="#5a2b82"/>
-    <!-- Blue footer wave: shallow rise across the page, then a soft dip at the right -->
+    <!-- Original approved purple right-side accent, restored from PR #49 -->
+    <path d="M800,-10 C755,50 680,100 595,128 C545,141 505,148 450,150 L800,150 Z" fill="#5a2b82"/>
+    <!-- Original approved blue footer curve, restored from PR #49 -->
     <path d="M0,121 C175,136 345,148 500,140 C635,126 730,98 800,84 L800,150 L0,150 Z" fill="#2e74b5"/>
   </svg>
 </div>
