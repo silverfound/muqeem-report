@@ -506,13 +506,22 @@
   .wave-footer {
     position: absolute;
     display: block;
-    bottom: 16mm;
+    bottom: 0;
     left: 0;
     width: 100%;
     height: 48mm;
     pointer-events: none;
     z-index: 0;
     overflow: visible;
+  }
+
+  /* Keep the complete Arabic footer above the wave; reserve the bottom
+     48mm exclusively for the decorative wave on page one. */
+  .page:not(.page2) .footer-wrap {
+    margin-bottom: 48mm;
+  }
+  .page:not(.page2) .page-num {
+    bottom: 50mm;
   }
 
   /* PAGE 2: typography and blue section bars inherit the exact shared
