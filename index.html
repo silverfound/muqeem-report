@@ -760,6 +760,35 @@
     -webkit-text-stroke: 0 !important;
   }
 
+
+  /* Equalize text color as well: pure black on one side can look heavier than gray. */
+  .page .columns .col-left .en-label,
+  .page .columns .col-right .en-label,
+  .page .columns .col-left .en-label .chk,
+  .page .columns .col-right .en-label .chk,
+  .page .columns .col-left .en-name-label,
+  .page .columns .col-right .en-name-label,
+  .page .columns .col-left .name-input:not(.ar-input),
+  .page .columns .col-right .name-input:not(.ar-input),
+  .page .columns .col-left .val:not([lang="ar"]),
+  .page .columns .col-right .val:not([lang="ar"]),
+  .page .columns .col-left .val:not([lang="ar"]) .chk,
+  .page .columns .col-right .val:not([lang="ar"]) .chk,
+  .page .columns .col-left .ar-label,
+  .page .columns .col-right .ar-label,
+  .page .columns .col-left .ar-chk,
+  .page .columns .col-right .ar-chk,
+  .page .columns .col-left .ar-chk .chk,
+  .page .columns .col-right .ar-chk .chk,
+  .page .columns .col-left .ar-name-label,
+  .page .columns .col-right .ar-name-label,
+  .page .columns .col-left .ar-input,
+  .page .columns .col-right .ar-input,
+  .page .columns .col-left .val[lang="ar"],
+  .page .columns .col-right .val[lang="ar"] {
+    color: #333333 !important;
+  }
+
 </style>
 </head>
 <body>
