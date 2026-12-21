@@ -627,6 +627,11 @@
     grid-template-columns: 34fr 40fr 26fr !important;
     column-gap: 4px !important;
   }
+  /* Move only the editable ministry-gateway value slightly toward the English side. */
+  .page .iqama-issuance-row > .val[lang="ar"] {
+    position: relative;
+    left: -2mm;
+  }
   /* Give the four first-page Arabic footer lines a little breathing room. */
   .page .footer-ar {
     line-height: 1.65 !important;
