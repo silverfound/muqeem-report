@@ -711,19 +711,14 @@
     gap: 7px !important;
   }
 
-  /* Final shared typography lock: both page-one columns use identical rules. */
-  .page .columns .col-left .en-label,
-  .page .columns .col-right .en-label,
-  .page .columns .col-left .en-label .chk,
-  .page .columns .col-right .en-label .chk,
-  .page .columns .col-left .en-name-label,
-  .page .columns .col-right .en-name-label,
-  .page .columns .col-left .name-input:not(.ar-input),
-  .page .columns .col-right .name-input:not(.ar-input),
-  .page .columns .col-left .val:not([lang="ar"]),
-  .page .columns .col-right .val:not([lang="ar"]),
-  .page .columns .col-left .val:not([lang="ar"]) .chk,
-  .page .columns .col-right .val:not([lang="ar"]) .chk {
+
+  /* One typography and text-color system for every report field on both A4 pages. */
+  .page .en-label,
+  .page .en-name-label,
+  .page .name-input:not(.ar-input),
+  .page .val:not([lang="ar"]),
+  .page .val:not([lang="ar"]) .chk,
+  .page .date-manual-text {
     font-family: Arial, Helvetica, sans-serif !important;
     font-size: 13px !important;
     font-weight: 700 !important;
@@ -731,18 +726,14 @@
     font-synthesis: none !important;
   }
 
-  .page .columns .col-left .ar-label,
-  .page .columns .col-right .ar-label,
-  .page .columns .col-left .ar-chk,
-  .page .columns .col-right .ar-chk,
-  .page .columns .col-left .ar-chk .chk,
-  .page .columns .col-right .ar-chk .chk,
-  .page .columns .col-left .ar-name-label,
-  .page .columns .col-right .ar-name-label,
-  .page .columns .col-left .ar-input,
-  .page .columns .col-right .ar-input,
-  .page .columns .col-left .val[lang="ar"],
-  .page .columns .col-right .val[lang="ar"] {
+  .page .ar-label,
+  .page .ar-name-label,
+  .page .footer-ar,
+  .page .sponsor-bottom,
+  .page .ar-input,
+  .page .ar-chk,
+  .page .ar-chk .chk,
+  .page [lang="ar"] {
     font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif !important;
     font-size: 13px !important;
     font-weight: 800 !important;
@@ -751,42 +742,43 @@
     font-synthesis: none !important;
   }
 
-  /* Keep the established smaller English title styling inside blue section bars. */
-  .page .columns .col-left .sec-header span:first-child,
-  .page .columns .col-right .sec-header span:first-child {
+  /* Same dark-gray ink for ordinary English and Arabic text on both pages. */
+  .page .en-label,
+  .page .en-name-label,
+  .page .name-input,
+  .page .val,
+  .page .date-manual-text,
+  .page .ar-label,
+  .page .ar-name-label,
+  .page .footer-ar,
+  .page .sponsor-bottom,
+  .page .ar-input,
+  .page .ar-chk,
+  .page .ar-chk .chk,
+  .page [lang="ar"] {
+    color: #333333 !important;
+  }
+
+  /* Intentional color exceptions: reference label blue; blue-bar titles stay white. */
+  .page .ref-label {
+    color: #1c5d99 !important;
+  }
+  .page .sec-header {
+    color: #ffffff !important;
+  }
+  .page .sec-header span:first-child {
     font-family: Arial, Helvetica, sans-serif !important;
     font-size: 12px !important;
     font-weight: 700 !important;
     -webkit-text-stroke: 0 !important;
+    font-synthesis: none !important;
   }
-
-
-  /* Equalize text color as well: pure black on one side can look heavier than gray. */
-  .page .columns .col-left .en-label,
-  .page .columns .col-right .en-label,
-  .page .columns .col-left .en-label .chk,
-  .page .columns .col-right .en-label .chk,
-  .page .columns .col-left .en-name-label,
-  .page .columns .col-right .en-name-label,
-  .page .columns .col-left .name-input:not(.ar-input),
-  .page .columns .col-right .name-input:not(.ar-input),
-  .page .columns .col-left .val:not([lang="ar"]),
-  .page .columns .col-right .val:not([lang="ar"]),
-  .page .columns .col-left .val:not([lang="ar"]) .chk,
-  .page .columns .col-right .val:not([lang="ar"]) .chk,
-  .page .columns .col-left .ar-label,
-  .page .columns .col-right .ar-label,
-  .page .columns .col-left .ar-chk,
-  .page .columns .col-right .ar-chk,
-  .page .columns .col-left .ar-chk .chk,
-  .page .columns .col-right .ar-chk .chk,
-  .page .columns .col-left .ar-name-label,
-  .page .columns .col-right .ar-name-label,
-  .page .columns .col-left .ar-input,
-  .page .columns .col-right .ar-input,
-  .page .columns .col-left .val[lang="ar"],
-  .page .columns .col-right .val[lang="ar"] {
-    color: #333333 !important;
+  .page .sec-header span:last-child {
+    font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif !important;
+    color: #f2f2f2 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0 !important;
   }
 
 </style>
