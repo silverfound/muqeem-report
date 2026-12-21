@@ -1229,7 +1229,13 @@
       }).formatToParts(date);
       const part = type => parts.find(item => item.type === type)?.value;
       const hijriDay = part('day'), hijriMonth = part('month'), hijriYear = part('year');
-      return hijriDay && hijriMonth && hijriYear ? hijriDay + '/' + hijriMonth + '/' + hijriYear : null;
+      if (!hijriDay || !hijriMonth || !hijriYear) return null;
+      // Force all Hijri date digits to Western/English numerals (0-9).
+      const toEnglishDigits = value => String(value).replace(/[٠-٩۰-۹]/g, digit => {
+        const code = digit.charCodeAt(0);
+        return String(code >= 0x06F0 ? code - 0x06F0 : code - 0x0660);
+      });
+      return [hijriDay, hijriMonth, hijriYear].map(toEnglishDigits).join('/');
     } catch (error) {
       return null;
     }
