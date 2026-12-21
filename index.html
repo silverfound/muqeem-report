@@ -573,20 +573,30 @@
     .page:last-child { page-break-after: auto; break-after: auto; }
   }
 
-  /* One typography scale across both A4 pages: English and Arabic are the same size and weight. */
+  /* Strictly identical text metrics across both columns and both A4 pages. */
   .page, .page * {
     font-size: 13px !important;
     font-weight: 800 !important;
-    -webkit-text-stroke: 0.40px currentColor;
+    -webkit-text-stroke: 0.25px currentColor;
+    font-synthesis: none;
   }
-  /* Keep tiny checkbox squares as symbols, not report text. */
+  /* Small checkbox squares remain small and crisp. */
   .page .chk .box {
     font-size: 8px !important;
     font-weight: 800 !important;
     -webkit-text-stroke: 0 !important;
   }
-  /* English text uses Arial; Arabic text uses Noto Naskh Arabic at the exact same size and weight. */
-  .page .val { font-family: Arial, Helvetica, sans-serif !important; }
+  /* English text: one Arial face and one size/weight everywhere. */
+  .page .en-label,
+  .page .en-name-label,
+  .page .name-input,
+  .page .val:not([lang="ar"]) {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0.25px currentColor;
+  }
+  /* Arabic text: one Noto Naskh face and the same size/weight everywhere. */
   .page .ar-label,
   .page .ar-name-label,
   .page .footer-ar,
@@ -600,8 +610,9 @@
     font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif !important;
     font-size: 13px !important;
     font-weight: 800 !important;
-    -webkit-text-stroke: 0.40px currentColor;
+    -webkit-text-stroke: 0.25px currentColor;
     line-height: 1.2 !important;
+    font-synthesis: none;
   }
   .page .iqama-issuance-row {
     grid-template-columns: 34fr 40fr 26fr !important;
