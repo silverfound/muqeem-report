@@ -289,6 +289,11 @@
     text-align: center !important;
     box-sizing: border-box;
   }
+  /* Nudge only the upper vehicle count to line up with the lower zero. */
+  .vehicle-zero-upper {
+    position: relative;
+    left: 6px;
+  }
   .val:focus {
     background: #e9f4ff;
     outline: 1px dashed #3b78b5;
@@ -900,7 +905,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Number of Vehicles</span>
-        <span class="val vehicle-zero-center" contenteditable="true">0</span>
+        <span class="val vehicle-zero-center vehicle-zero-upper" contenteditable="true">0</span>
         <span class="ar-label">عدد المركبات</span>
       </div>
       <div class="row-line">
