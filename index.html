@@ -76,6 +76,28 @@
     box-shadow: 0 3px 12px rgba(0,0,0,0.25);
   }
 
+  /* PAGE 1: use the full A4 height and distribute the existing fields
+     down the available column space without changing their typography. */
+  .page:not(.page2) {
+    height: 297mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .page:not(.page2) .header,
+  .page:not(.page2) .title-short-line {
+    flex-shrink: 0;
+  }
+  .page:not(.page2) .columns {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .page:not(.page2) .col-left {
+    justify-content: space-between;
+  }
+  .page:not(.page2) .footer-wrap {
+    flex-shrink: 0;
+  }
+
   /* HEADER PAGE 1 */
   .header {
     position: relative;
