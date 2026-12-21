@@ -590,11 +590,13 @@
   .page .en-label,
   .page .en-name-label,
   .page .name-input,
-  .page .val:not([lang="ar"]) {
+  .page .val:not([lang="ar"]),
+  .page .val:not([lang="ar"]) .chk {
     font-family: Arial, Helvetica, sans-serif !important;
     font-size: 13px !important;
-    font-weight: 800 !important;
-    -webkit-text-stroke: 0.35px currentColor;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0.15px currentColor;
+    font-synthesis: none;
   }
 
   /* Use the same full-page English text rule in both columns; no left-column override. */
