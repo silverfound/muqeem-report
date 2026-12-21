@@ -165,7 +165,7 @@
     align-items: stretch;
     justify-content: space-between;
     gap: 5mm;
-    margin-top: 1.5mm;
+    margin-top: 2.5mm;
     direction: ltr;
     padding-bottom: 1mm;
   }
@@ -251,6 +251,11 @@
     padding: 0.5mm 0;
     min-height: 6.0mm;
     gap: 1.5px;
+  }
+  /* Slightly increase vertical breathing room only between page-one column fields. */
+  .columns .row-line {
+    padding: 0.6mm 0;
+    min-height: 6.1mm;
   }
   .en-label {
     font-size: 13px;
@@ -439,7 +444,7 @@
     z-index: 2;
   }
   .footer-line {
-    width: 86%;
+    width: 100%;
     border-top: 1px solid #333;
     margin: 0 auto 2.4mm;
   }
@@ -465,7 +470,7 @@
   .wave-footer {
     position: absolute;
     display: block;
-    bottom: 10mm;
+    bottom: 12mm;
     left: 0;
     width: 100%;
     height: 48mm;
@@ -568,31 +573,118 @@
     .page:last-child { page-break-after: auto; break-after: auto; }
   }
 
-  /* Keep the general page typography unchanged; unify Arabic typography on both pages. */
-  .page, .page * { font-size: 12px !important; }
+  /* Strictly identical text metrics across both columns and both A4 pages. */
+  .page, .page * {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0.35px currentColor;
+    font-synthesis: none;
+  }
+  /* Small checkbox squares remain small and crisp. */
+  .page .chk .box {
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0 !important;
+  }
+  /* English text: one Arial face and one size/weight everywhere. */
+  .page .en-label,
+  .page .en-name-label,
+  .page .name-input,
+  .page .val:not([lang="ar"]),
+  .page .val:not([lang="ar"]) .chk {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0.15px currentColor;
+    font-synthesis: none;
+  }
+
+  /* Use the same full-page English text rule in both columns; no left-column override. */
+  /* Arabic text: one Noto Naskh face and the same size/weight everywhere. */
   .page .ar-label,
   .page .ar-name-label,
   .page .footer-ar,
   .page .sponsor-bottom,
   .page .ar-input,
   .page .ar-chk,
+  .page .ar-chk .chk,
   .page .ref-label,
-  .page .val[lang="ar"],
+  .page [lang="ar"],
   .page .sec-header span:last-child {
     font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif !important;
     font-size: 13px !important;
-    font-weight: 1000 !important;
-    color: #333333 !important;
-    -webkit-text-stroke: 0.30px currentColor;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0.35px currentColor;
     line-height: 1.2 !important;
+    font-synthesis: none;
   }
   .page .iqama-issuance-row {
     grid-template-columns: 34fr 40fr 26fr !important;
     column-gap: 4px !important;
   }
+  /* Move only the editable ministry-gateway value slightly toward the English side. */
+  .page .iqama-issuance-row > .val[lang="ar"] {
+    position: relative;
+    left: -2mm;
+  }
+
+  /* Editable date values with a compact native calendar picker. */
+  .page .date-field {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+  }
+  .page .date-manual-text {
+    display: inline-block;
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+    outline: none;
+    white-space: nowrap;
+  }
+  .page .date-picker-button {
+    flex: 0 0 auto;
+    border: 0;
+    background: transparent;
+    color: #333;
+    padding: 0 2px;
+    margin: 0;
+    font: 14px/1 Arial, sans-serif;
+    cursor: pointer;
+    -webkit-text-stroke: 0;
+  }
+  .page .date-picker-input {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    border: 0;
+    padding: 0;
+  }
+  .page .footer-date-field {
+    display: inline-flex !important;
+    vertical-align: middle;
+    width: auto;
+  }
+  @media print {
+    .page .date-picker-button,
+    .page .date-picker-input { display: none !important; }
+  }
   /* Give the four first-page Arabic footer lines a little breathing room. */
   .page .footer-ar {
     line-height: 1.65 !important;
+  }
+
+  /* Match every English title inside blue section bars across both columns and both pages. */
+  .page .sec-header span:first-child {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0 !important;
+    font-synthesis: none;
   }
 
   /* Restore the original blue reference label and white Arabic text on blue section bars. */
@@ -600,13 +692,16 @@
     color: #1c5d99 !important;
   }
   .page .sec-header span:last-child {
-    color: #fff !important;
+    color: #f2f2f2 !important;
+    -webkit-text-stroke: 0 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
   }
   /* Keep every Arabic value at the same Noto Naskh size and weight for a fair comparison. */
   .page .iqama-issuance-row .val[lang="ar"] {
     font-size: 13px !important;
-    font-weight: 1000 !important;
-    -webkit-text-stroke: 0.30px currentColor;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0.35px currentColor;
     letter-spacing: 0;
   }
   .page .chk-row .ar-chk {
@@ -615,6 +710,77 @@
   .page .chk-row .ar-chk .chk-group {
     gap: 7px !important;
   }
+
+
+  /* One typography and text-color system for every report field on both A4 pages. */
+  .page .en-label,
+  .page .en-name-label,
+  .page .name-input:not(.ar-input),
+  .page .val:not([lang="ar"]),
+  .page .val:not([lang="ar"]) .chk,
+  .page .date-manual-text {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0.15px currentColor !important;
+    font-synthesis: none !important;
+  }
+
+  .page .ar-label,
+  .page .ar-name-label,
+  .page .footer-ar,
+  .page .sponsor-bottom,
+  .page .ar-input,
+  .page .ar-chk,
+  .page .ar-chk .chk,
+  .page [lang="ar"] {
+    font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0.35px currentColor !important;
+    line-height: 1.2 !important;
+    font-synthesis: none !important;
+  }
+
+  /* Same dark-gray ink for ordinary English and Arabic text on both pages. */
+  .page .en-label,
+  .page .en-name-label,
+  .page .name-input,
+  .page .val,
+  .page .date-manual-text,
+  .page .ar-label,
+  .page .ar-name-label,
+  .page .footer-ar,
+  .page .sponsor-bottom,
+  .page .ar-input,
+  .page .ar-chk,
+  .page .ar-chk .chk,
+  .page [lang="ar"] {
+    color: #333333 !important;
+  }
+
+  /* Intentional color exceptions: reference label blue; blue-bar titles stay white. */
+  .page .ref-label {
+    color: #1c5d99 !important;
+  }
+  .page .sec-header {
+    color: #ffffff !important;
+  }
+  .page .sec-header span:first-child {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0 !important;
+    font-synthesis: none !important;
+  }
+  .page .sec-header span:last-child {
+    font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif !important;
+    color: #f2f2f2 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0 !important;
+  }
+
 </style>
 </head>
 <body>
@@ -627,7 +793,7 @@
 <script>
   async function printReport() {
     try {
-      await document.fonts.load('1000 13px Noto Naskh Arabic', 'البيانات الشخصية كرتشي اصلي صالحة');
+      await document.fonts.load('800 13px Noto Naskh Arabic', 'البيانات الشخصية كرتشي اصلي صالحة');
       await document.fonts.ready;
     } catch (error) {
       // Continue with the configured fallback if the font service is unavailable.
@@ -675,12 +841,12 @@
       </div>
       <div class="row-line">
         <span class="en-label">Passport Issuance Date</span>
-        <span class="val hijri-date-field" contenteditable="true" data-hijri-date="true" title="Enter Gregorian date as DD/MM/YYYY">04/9/1444</span>
+        <span class="val hijri-date-field date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false">04/9/1444</span></span>
         <span class="ar-label">تاريخ إصدار الجواز</span>
       </div>
       <div class="row-line">
         <span class="en-label">Passport Expiry Date</span>
-        <span class="val hijri-date-field" contenteditable="true" data-hijri-date="true" title="Enter Gregorian date as DD/MM/YYYY">27/10/1449</span>
+        <span class="val hijri-date-field date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false">27/10/1449</span></span>
         <span class="ar-label">تاريخ انتهاء الجواز</span>
       </div>
       <div class="row-line">
@@ -690,7 +856,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Visa Expiry Date</span>
-        <span class="val" contenteditable="true">-</span>
+        <span class="val date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false">-</span></span>
         <span class="ar-label">تاريخ انتهاء التأشيرة</span>
       </div>
       <div class="row-line">
@@ -700,7 +866,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Date of Last Exit</span>
-        <span class="val" contenteditable="true"></span>
+        <span class="val date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false"></span></span>
         <span class="ar-label">تاريخ آخر خروج</span>
       </div>
 
@@ -715,7 +881,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Expiry Date</span>
-        <span class="val" contenteditable="true"></span>
+        <span class="val date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false"></span></span>
         <span class="ar-label">تاريخ الانتهاء</span>
       </div>
 
@@ -815,12 +981,12 @@
       </div>
       <div class="row-line">
         <span class="en-label">Iqama Expiry Date</span>
-        <span class="val hijri-date-field" contenteditable="true" data-hijri-date="true" title="Enter Gregorian date as DD/MM/YYYY">21/9/1448</span>
+        <span class="val hijri-date-field date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false">21/9/1448</span></span>
         <span class="ar-label">تاريخ إنتهاء الإقامة</span>
       </div>
       <div class="row-line">
         <span class="en-label">Iqama Issuance Date</span>
-        <span class="val hijri-date-field" contenteditable="true" data-hijri-date="true" title="Enter Gregorian date as DD/MM/YYYY">07/12/1445</span>
+        <span class="val hijri-date-field date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false">07/12/1445</span></span>
         <span class="ar-label">تاريخ إصدار الإقامة</span>
       </div>
       <div class="row-line">
@@ -850,7 +1016,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Date of Birth</span>
-        <span class="val" contenteditable="true">01/01/2002</span>
+        <span class="val date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false">01/01/2002</span></span>
         <span class="ar-label">تاريخ الميلاد</span>
       </div>
       <div class="row-line iqama-issuance-row">
@@ -928,7 +1094,7 @@
   <div class="footer-wrap">
     <div class="footer-line"></div>
     <div class="footer-ar">
-      <div>مدة صلاحية السجل 30 يوماً اعتباراً من تاريخ الإصدار <span class="val" contenteditable="true" style="display:inline-block">04/10/2026</span> م</div>
+      <div>مدة صلاحية السجل 30 يوماً اعتباراً من تاريخ الإصدار <span class="val date-field footer-date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false">04/10/2026</span></span> م</div>
       <div>يمكن التحقق من صحة السجل من خلال خدمة الاستعلام عبر أبشر وذلك باستخدام الرقم المرجعي</div>
       <div>على الرابط (www.absher.sa). البيانات المعروضة تشمل البيانات المسجلة أثناء عملية الإصدار</div>
       <div>والطباعة، علماً أنه سيتم عرض البيانات المسجلة بالنظام عند الاستفسار.</div>
@@ -1129,17 +1295,69 @@
       }).formatToParts(date);
       const part = type => parts.find(item => item.type === type)?.value;
       const hijriDay = part('day'), hijriMonth = part('month'), hijriYear = part('year');
-      return hijriDay && hijriMonth && hijriYear ? hijriDay + '/' + hijriMonth + '/' + hijriYear : null;
+      if (!hijriDay || !hijriMonth || !hijriYear) return null;
+      // Force all Hijri date digits to Western/English numerals (0-9).
+      const toEnglishDigits = value => String(value).replace(/[٠-٩۰-۹]/g, digit => {
+        const code = digit.charCodeAt(0);
+        return String(code >= 0x06F0 ? code - 0x06F0 : code - 0x0660);
+      });
+      return [hijriDay, hijriMonth, hijriYear].map(toEnglishDigits).join('/');
     } catch (error) {
       return null;
     }
   }
 
+  // Add a calendar picker to every date field while keeping the text manually editable.
+  document.querySelectorAll('[data-date-field="true"]').forEach(function(field) {
+    const textField = field.querySelector('.date-manual-text');
+    if (!textField) return;
+
+    const picker = document.createElement('input');
+    picker.type = 'date';
+    picker.className = 'date-picker-input';
+    picker.setAttribute('aria-label', 'Choose date');
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'date-picker-button';
+    button.textContent = '▦';
+    button.setAttribute('aria-label', 'Open calendar');
+
+    button.addEventListener('click', function() {
+      try {
+        if (typeof picker.showPicker === 'function') picker.showPicker();
+        else { picker.focus(); picker.click(); }
+      } catch (error) {
+        picker.focus();
+        picker.click();
+      }
+    });
+
+    picker.addEventListener('change', function() {
+      if (!picker.value) return;
+      const converted = convertGregorianToHijri(picker.value);
+      if (converted) {
+        textField.textContent = converted;
+        textField.dataset.hijriOutput = 'true';
+      }
+    });
+
+    textField.addEventListener('input', function() {
+      delete textField.dataset.hijriOutput;
+    });
+
+    field.appendChild(button);
+    field.appendChild(picker);
+  });
+
   document.addEventListener('focusout', function(event) {
-    const field = event.target.closest && event.target.closest('[data-hijri-date="true"]');
-    if (!field) return;
-    const converted = convertGregorianToHijri(field.textContent);
-    if (converted) field.textContent = converted;
+    const textField = event.target.closest && event.target.closest('.date-manual-text');
+    if (!textField || textField.dataset.hijriOutput === 'true') return;
+    const converted = convertGregorianToHijri(textField.textContent);
+    if (converted) {
+      textField.textContent = converted;
+      textField.dataset.hijriOutput = 'true';
+    }
   });
 
 </script>
