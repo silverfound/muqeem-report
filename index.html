@@ -92,6 +92,13 @@
     min-height: 0;
     transform: translateY(0mm);
   }
+
+  /* Shift only the page-one column contents; keep the short black line
+     and the center divider anchored in their original positions. */
+  .page:not(.page2) .columns > .col-left,
+  .page:not(.page2) .columns > .col-right {
+    transform: translateY(3mm);
+  }
   .page:not(.page2) .col-left {
     justify-content: space-between;
   }
@@ -521,6 +528,9 @@
      48mm exclusively for the decorative wave on page one. */
   .page:not(.page2) .footer-wrap {
     margin-bottom: 48mm;
+  }
+  .page:not(.page2) .footer-wrap {
+    transform: translateY(2mm);
   }
   .page:not(.page2) .page-num {
     bottom: 50mm;
