@@ -276,10 +276,12 @@
     min-height: 6.0mm;
     gap: 1.5px;
   }
-  /* Move only the editable field values down inside page-one tabs; keep headers and labels fixed. */
+  /* Move only page-one tab field values down; headers, labels and header layout stay fixed. */
   .page:not(.page2) .columns .row-line > .val {
     position: relative;
-    top: 8mm;
+    top: 10mm;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0.4px currentColor;
   }
 
   /* Slightly increase vertical breathing room only between page-one column fields. */
