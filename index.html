@@ -254,8 +254,8 @@
   }
   /* Slightly increase vertical breathing room only between page-one column fields. */
   .columns .row-line {
-    padding: 0.6mm 0;
-    min-height: 6.1mm;
+    padding: 0.75mm 0;
+    min-height: 6.35mm;
   }
   .en-label {
     font-size: 13px;
@@ -279,6 +279,20 @@
     min-height: 12px;
     white-space: nowrap;
     font-family: 'Noto Naskh Arabic', sans-serif;
+  }
+  /* Center only the two vehicle-section zero values on the same vertical axis. */
+  .vehicle-zero-center {
+    display: grid !important;
+    place-items: center;
+    justify-self: stretch;
+    min-width: 0;
+    text-align: center !important;
+    box-sizing: border-box;
+  }
+  /* Nudge only the upper vehicle count to line up with the lower zero. */
+  .vehicle-zero-upper {
+    position: relative;
+    left: 8px;
   }
   .val:focus {
     background: #e9f4ff;
@@ -470,7 +484,7 @@
   .wave-footer {
     position: absolute;
     display: block;
-    bottom: 12mm;
+    bottom: 16mm;
     left: 0;
     width: 100%;
     height: 48mm;
@@ -891,12 +905,12 @@
       </div>
       <div class="row-line">
         <span class="en-label">Number of Vehicles</span>
-        <span class="val" contenteditable="true">0</span>
+        <span class="val vehicle-zero-center vehicle-zero-upper" contenteditable="true">0</span>
         <span class="ar-label">عدد المركبات</span>
       </div>
       <div class="row-line">
         <span class="en-label">Traffic Violations Number</span>
-        <span class="val" contenteditable="true">0</span>
+        <span class="val vehicle-zero-center" contenteditable="true">0</span>
         <span class="ar-label">عدد المخالفات المرورية</span>
       </div>
       <div class="row-line">
@@ -1106,7 +1120,7 @@
   <!-- WAVE FOOTER -->
   <svg class="wave-footer" viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true">
     <!-- Original approved purple right-side accent, restored from PR #49 -->
-    <path d="M800,-10 C755,50 680,100 595,128 C545,141 505,148 450,150 L800,150 Z" fill="#5a2b82"/>
+    <path d="M800,-10 C755,50 680,100 595,128 C545,141 505,148 420,150 L800,150 Z" fill="#5a2b82"/>
     <!-- Original approved blue footer curve, restored from PR #49 -->
     <path d="M0,121 C175,136 345,148 500,140 C635,126 730,98 800,84 L800,150 L0,150 Z" fill="#2e74b5"/>
   </svg>
