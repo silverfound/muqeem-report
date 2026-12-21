@@ -524,16 +524,16 @@
     overflow: visible;
   }
 
-  /* Keep the complete Arabic footer above the wave; reserve the bottom
-     48mm exclusively for the decorative wave on page one. */
+  /* Match the original Muqeem footer position: let the footer sit close
+     to the wave and give the columns the recovered vertical space. */
   .page:not(.page2) .footer-wrap {
-    margin-bottom: 48mm;
+    margin-bottom: 15mm;
   }
   .page:not(.page2) .footer-wrap {
     transform: translateY(2mm);
   }
   .page:not(.page2) .page-num {
-    bottom: 50mm;
+    bottom: 8mm;
   }
 
   /* PAGE 2: typography and blue section bars inherit the exact shared
