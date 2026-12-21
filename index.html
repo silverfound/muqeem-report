@@ -280,6 +280,15 @@
     white-space: nowrap;
     font-family: 'Noto Naskh Arabic', sans-serif;
   }
+  /* Center only the two vehicle-section zero values on the same vertical axis. */
+  .vehicle-zero-center {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center !important;
+    width: 100%;
+    box-sizing: border-box;
+  }
   .val:focus {
     background: #e9f4ff;
     outline: 1px dashed #3b78b5;
@@ -891,12 +900,12 @@
       </div>
       <div class="row-line">
         <span class="en-label">Number of Vehicles</span>
-        <span class="val" contenteditable="true">0</span>
+        <span class="val vehicle-zero-center" contenteditable="true">0</span>
         <span class="ar-label">عدد المركبات</span>
       </div>
       <div class="row-line">
         <span class="en-label">Traffic Violations Number</span>
-        <span class="val" contenteditable="true">0</span>
+        <span class="val vehicle-zero-center" contenteditable="true">0</span>
         <span class="ar-label">عدد المخالفات المرورية</span>
       </div>
       <div class="row-line">
