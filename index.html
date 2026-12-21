@@ -710,6 +710,56 @@
   .page .chk-row .ar-chk .chk-group {
     gap: 7px !important;
   }
+
+  /* Final shared typography lock: both page-one columns use identical rules. */
+  .page .columns .col-left .en-label,
+  .page .columns .col-right .en-label,
+  .page .columns .col-left .en-label .chk,
+  .page .columns .col-right .en-label .chk,
+  .page .columns .col-left .en-name-label,
+  .page .columns .col-right .en-name-label,
+  .page .columns .col-left .name-input:not(.ar-input),
+  .page .columns .col-right .name-input:not(.ar-input),
+  .page .columns .col-left .val:not([lang="ar"]),
+  .page .columns .col-right .val:not([lang="ar"]),
+  .page .columns .col-left .val:not([lang="ar"]) .chk,
+  .page .columns .col-right .val:not([lang="ar"]) .chk {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0.15px currentColor !important;
+    font-synthesis: none !important;
+  }
+
+  .page .columns .col-left .ar-label,
+  .page .columns .col-right .ar-label,
+  .page .columns .col-left .ar-chk,
+  .page .columns .col-right .ar-chk,
+  .page .columns .col-left .ar-chk .chk,
+  .page .columns .col-right .ar-chk .chk,
+  .page .columns .col-left .ar-name-label,
+  .page .columns .col-right .ar-name-label,
+  .page .columns .col-left .ar-input,
+  .page .columns .col-right .ar-input,
+  .page .columns .col-left .val[lang="ar"],
+  .page .columns .col-right .val[lang="ar"] {
+    font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0.35px currentColor !important;
+    line-height: 1.2 !important;
+    font-synthesis: none !important;
+  }
+
+  /* Keep the established smaller English title styling inside blue section bars. */
+  .page .columns .col-left .sec-header span:first-child,
+  .page .columns .col-right .sec-header span:first-child {
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    -webkit-text-stroke: 0 !important;
+  }
+
 </style>
 </head>
 <body>
