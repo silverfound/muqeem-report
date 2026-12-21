@@ -581,10 +581,9 @@
   .page .sec-header span:last-child {
     font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif !important;
     font-size: 13px !important;
-    font-weight: 1000 !important;
-    color: #252525 !important;
-    -webkit-text-stroke: 0.32px currentColor;
-    paint-order: stroke fill;
+    font-weight: 800 !important;
+    color: #333333 !important;
+    -webkit-text-stroke: 0px currentColor;
     line-height: 1.2 !important;
   }
   .page .iqama-issuance-row {
@@ -594,9 +593,8 @@
   /* Keep every Arabic value at the same Noto Naskh size and weight for a fair comparison. */
   .page .iqama-issuance-row .val[lang="ar"] {
     font-size: 13px !important;
-    font-weight: 1000 !important;
-    -webkit-text-stroke: 0.32px currentColor;
-    paint-order: stroke fill;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0px currentColor;
     letter-spacing: 0;
   }
   .page .chk-row .ar-chk {
@@ -617,7 +615,7 @@
 <script>
   async function printReport() {
     try {
-      await document.fonts.load('1000 13px Noto Naskh Arabic', 'البيانات الشخصية كرتشي اصلي صالحة');
+      await document.fonts.load('800 13px Noto Naskh Arabic', 'البيانات الشخصية كرتشي اصلي صالحة');
       await document.fonts.ready;
     } catch (error) {
       // Continue with the configured fallback if the font service is unavailable.
