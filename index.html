@@ -282,11 +282,11 @@
   }
   /* Center only the two vehicle-section zero values on the same vertical axis. */
   .vehicle-zero-center {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
+    display: grid !important;
+    place-items: center;
+    justify-self: stretch;
+    min-width: 0;
     text-align: center !important;
-    width: 100%;
     box-sizing: border-box;
   }
   .val:focus {
