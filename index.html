@@ -573,8 +573,20 @@
     .page:last-child { page-break-after: auto; break-after: auto; }
   }
 
-  /* Keep the general page typography unchanged; use one real, loaded Arabic weight everywhere. */
-  .page, .page * { font-size: 12px !important; }
+  /* One typography scale across both A4 pages: English and Arabic are the same size and weight. */
+  .page, .page * {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0.40px currentColor;
+  }
+  /* Keep tiny checkbox squares as symbols, not report text. */
+  .page .chk .box {
+    font-size: 8px !important;
+    font-weight: 800 !important;
+    -webkit-text-stroke: 0 !important;
+  }
+  /* English text uses Arial; Arabic text uses Noto Naskh Arabic at the exact same size and weight. */
+  .page .val { font-family: Arial, Helvetica, sans-serif !important; }
   .page .ar-label,
   .page .ar-name-label,
   .page .footer-ar,
@@ -588,8 +600,7 @@
     font-family: 'Noto Naskh Arabic', Tahoma, Arial, sans-serif !important;
     font-size: 13px !important;
     font-weight: 800 !important;
-    color: #333333 !important;
-    -webkit-text-stroke: 0.35px currentColor;
+    -webkit-text-stroke: 0.40px currentColor;
     line-height: 1.2 !important;
   }
   .page .iqama-issuance-row {
@@ -612,7 +623,7 @@
   .page .iqama-issuance-row .val[lang="ar"] {
     font-size: 13px !important;
     font-weight: 800 !important;
-    -webkit-text-stroke: 0.35px currentColor;
+    -webkit-text-stroke: 0.40px currentColor;
     letter-spacing: 0;
   }
   .page .chk-row .ar-chk {
