@@ -577,7 +577,7 @@
   .page, .page * {
     font-size: 13px !important;
     font-weight: 800 !important;
-    -webkit-text-stroke: 0.25px currentColor;
+    -webkit-text-stroke: 0.35px currentColor;
     font-synthesis: none;
   }
   /* Small checkbox squares remain small and crisp. */
@@ -597,14 +597,7 @@
     -webkit-text-stroke: 0.25px currentColor;
   }
 
-  /* The left-column English labels visually render heavier; tune only these
-     labels to match the perceived weight and size of the other three text groups. */
-  .page .col-left .en-label {
-    font-size: 12.5px !important;
-    font-weight: 700 !important;
-    -webkit-text-stroke: 0.15px currentColor !important;
-    font-synthesis: none;
-  }
+  /* Use the same full-page English text rule in both columns; no left-column override. */
   /* Arabic text: one Noto Naskh face and the same size/weight everywhere. */
   .page .ar-label,
   .page .ar-name-label,
