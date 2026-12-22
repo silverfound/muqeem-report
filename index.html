@@ -1089,7 +1089,7 @@
       </div>
       <div class="row-line">
         <span class="en-label">Date of Birth</span>
-        <span class="val date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false">01/01/2002</span></span>
+        <span class="val date-field gregorian-date-field" data-date-field="true"><span class="date-manual-text" contenteditable="true" spellcheck="false">01/01/2002</span></span>
         <span class="ar-label">تاريخ الميلاد</span>
       </div>
       <div class="row-line iqama-issuance-row">
@@ -1414,6 +1414,16 @@
 
     picker.addEventListener('change', function() {
       if (!picker.value) return;
+
+      // Date of Birth stays Gregorian and uses English digits; all other
+      // date fields keep their existing Hijri conversion behavior.
+      if (field.classList.contains('gregorian-date-field')) {
+        const [year, month, day] = picker.value.split('-');
+        textField.textContent = [day, month, year].join('/');
+        delete textField.dataset.hijriOutput;
+        return;
+      }
+
       const converted = convertGregorianToHijri(picker.value);
       if (converted) {
         textField.textContent = converted;
@@ -1431,7 +1441,9 @@
 
   document.addEventListener('focusout', function(event) {
     const textField = event.target.closest && event.target.closest('.date-manual-text');
-    if (!textField || textField.dataset.hijriOutput === 'true') return;
+    if (!textField ||
+        textField.closest('.gregorian-date-field') ||
+        textField.dataset.hijriOutput === 'true') return;
     const converted = convertGregorianToHijri(textField.textContent);
     if (converted) {
       textField.textContent = converted;
